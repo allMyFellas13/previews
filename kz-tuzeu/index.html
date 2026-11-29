@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Tüzeu — центр детейлинга, Алматы</title>
 <meta name="description" content="Посчитайте стоимость за минуту и отправьте заявку в WhatsApp. Оценка 5.0 по 101 отзыву в 2ГИС.">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +58,7 @@ h2{font-size:clamp(24px,5vw,34px);margin:0 0 8px;font-weight:800}
 .note{font-size:13px;color:var(--mu);margin:0}
 /* 3D */
 .car3d{position:relative;height:clamp(300px,82vw,440px);margin:0 -16px 4px;background:radial-gradient(ellipse 55% 50% at 50% 58%,rgba(170,180,200,.13),rgba(170,180,200,0) 100%)}
-.car3d canvas{width:100%;height:100%;display:block;cursor:grab}
+.car3d canvas{width:100%;height:100%;display:block;cursor:pointer}
 .c3-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mu);font-size:14px}
 .car3d.ready .c3-load{display:none}
 .c3-hint{position:absolute;left:12px;top:12px;font-size:13px;color:var(--tx);background:rgba(13,15,18,.7);border:1px solid var(--line);border-radius:999px;padding:6px 11px;pointer-events:none;transition:opacity .4s}
@@ -122,7 +121,7 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
 <section id="calc"><div class="wrap">
   <h2>Сколько стоит</h2>
   <p class="lead">Отметьте услуги — увидите ориентир по цене и отправите заявку в WhatsApp одним нажатием.</p>
-  <div class="car3d" id="car3d" data-src="../_assets/car3d.js"><div class="c3-load">Загружаем 3D-модель…</div><div class="c3-hint">Крутите машину и нажимайте на детали</div><div class="c3-toast" aria-live="polite"></div></div>
+  <div class="car3d" id="car3d" data-src="../_assets/car3d.js"><div class="c3-load">Загружаем 3D-модель…</div><div class="c3-hint">Нажмите на деталь или выберите услугу</div><div class="c3-toast" aria-live="polite"></div></div>
   <p class="c3-note">Детали на модели — для наглядности. Точный состав работ мастер уточнит по вашему авто.</p>
   <div class="calc">
     <div class="calcwrap">
@@ -226,7 +225,7 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
   if(lb){document.querySelectorAll('.gal button').forEach(function(b){b.addEventListener('click',function(){lb.querySelector('img').src=b.dataset.src;lb.showModal()})});
     lb.addEventListener('click',function(){lb.close()});}
   var c3=document.getElementById('car3d');
-  if(c3){var go=function(){import(c3.dataset.src).then(function(m){m.init(c3)}).catch(function(){c3.remove()})};
+  if(c3){var go=function(){import(c3.dataset.src).then(function(m){m.init(c3)}).catch(function(e){if(/c3debug/.test(location.search)){c3.querySelector('.c3-load').textContent='3D: '+e}else c3.remove()})};
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:'300px'});io.observe(c3)}else go();}
   document.addEventListener('change',upd);document.getElementById('model').addEventListener('input',upd);upd();
 })();
