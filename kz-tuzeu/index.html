@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Tüzeu — центр детейлинга, Алматы</title>
 <meta name="description" content="Посчитайте стоимость за минуту и отправьте заявку в WhatsApp. Оценка 5.0 по 101 отзыву в 2ГИС.">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -56,6 +57,17 @@ h2{font-size:clamp(24px,5vw,34px);margin:0 0 8px;font-weight:800}
 .sum{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .sum b{font-size:24px;color:var(--ac);white-space:nowrap}
 .note{font-size:13px;color:var(--mu);margin:0}
+/* 3D */
+.car3d{position:relative;height:clamp(300px,82vw,440px);margin:0 -16px 4px;background:radial-gradient(ellipse 55% 50% at 50% 58%,rgba(170,180,200,.13),rgba(170,180,200,0) 100%)}
+.car3d canvas{width:100%;height:100%;display:block;cursor:grab}
+.c3-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mu);font-size:14px}
+.car3d.ready .c3-load{display:none}
+.c3-hint{position:absolute;left:12px;top:12px;font-size:13px;color:var(--tx);background:rgba(13,15,18,.7);border:1px solid var(--line);border-radius:999px;padding:6px 11px;pointer-events:none;transition:opacity .4s}
+.car3d.touched .c3-hint,.car3d:not(.ready) .c3-hint{opacity:0}
+.c3-toast{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(13,15,18,.9);border:1px solid var(--ac);color:var(--tx);border-radius:12px;padding:9px 12px;font-size:14px;font-weight:600;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
+.c3-toast.show{opacity:1;transform:none}
+.c3-note{font-size:12px;color:var(--mu);margin:0 0 14px;text-align:center}
+@media(min-width:760px){.car3d{margin:0 0 4px}}
 /* cards */
 .grid{display:grid;gap:12px}
 .svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:14px}
@@ -70,6 +82,14 @@ h2{font-size:clamp(24px,5vw,34px);margin:0 0 8px;font-weight:800}
 .info{display:grid;gap:12px}
 .row{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .row a{font-weight:700}
+/* gallery: 2 ряда, листается вправо */
+.gal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc(50% - 5px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.gal::-webkit-scrollbar{display:none}
+.gal button{all:unset;cursor:pointer;scroll-snap-align:start;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--card)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.galhint{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--mu);font-size:14px}
+.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:90vh}.lb::backdrop{background:rgba(0,0,0,.88)}
+.lb img{max-width:96vw;max-height:86vh;border-radius:12px;display:block}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
 summary{font-weight:700;cursor:pointer}details p{color:var(--mu);margin:10px 0 0}
 footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid var(--line)}
@@ -77,7 +97,7 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
 .bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto 1fr;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(13,15,18,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:9}
 @media(min-width:760px){
  body{padding-bottom:0}.bar{display:none}.hphone{display:inline-flex;gap:8px;align-items:center}.hbtn{display:flex}
-.grid.s3{grid-template-columns:repeat(3,1fr)}.grid.s2{grid-template-columns:repeat(2,1fr)}
+.grid.s3{grid-template-columns:repeat(3,1fr)}.gal{grid-auto-columns:calc(25% - 8px);margin:0;padding:0}.grid.s2{grid-template-columns:repeat(2,1fr)}
  .calcwrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.info{grid-template-columns:repeat(3,1fr)}
 }
 </style>
@@ -102,7 +122,10 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
 <section id="calc"><div class="wrap">
   <h2>Сколько стоит</h2>
   <p class="lead">Отметьте услуги — увидите ориентир по цене и отправите заявку в WhatsApp одним нажатием.</p>
-  <div class="calc"><div class="calcwrap">
+  <div class="car3d" id="car3d" data-src="../_assets/car3d.js"><div class="c3-load">Загружаем 3D-модель…</div><div class="c3-hint">Крутите машину и нажимайте на детали</div><div class="c3-toast" aria-live="polite"></div></div>
+  <p class="c3-note">Детали на модели — для наглядности. Точный состав работ мастер уточнит по вашему авто.</p>
+  <div class="calc">
+    <div class="calcwrap">
     <div>
       <p class="lbl">Тип автомобиля</p>
       <div class="chips"><label><input type="radio" name="veh" value="Седан" checked><span>Седан</span></label><label><input type="radio" name="veh" value="Кроссовер"><span>Кроссовер</span></label><label><input type="radio" name="veh" value="Внедорожник"><span>Внедорожник</span></label><label><input type="radio" name="veh" value="Минивэн"><span>Минивэн</span></label></div>
@@ -112,25 +135,28 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
     <div>
       <fieldset class="grp">
         <legend><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Защитные плёнки</legend>
-        <label class="opt"><input type="checkbox" data-name="Оклейка кузова, люкс пакет" data-from="260000"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Оклейка кузова, люкс пакет</span><span class="pr">от 260 000 ₸</span></label><label class="opt"><input type="checkbox" data-name="Оклейка всего кузова" data-from="700000"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Оклейка всего кузова</span><span class="pr">от 700 000 ₸</span></label><label class="opt"><input type="checkbox" data-name="Оклейка кузова винилом" data-from="750000"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Оклейка кузова винилом</span><span class="pr">от 750 000 ₸</span></label>
+        <label class="opt"><input type="checkbox" data-name="Оклейка кузова, люкс пакет" data-from="260000" data-zones="risk"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Оклейка кузова, люкс пакет</span><span class="pr">от 260 000 ₸</span></label><label class="opt"><input type="checkbox" data-name="Оклейка всего кузова" data-from="700000" data-zones="body"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Оклейка всего кузова</span><span class="pr">от 700 000 ₸</span></label><label class="opt"><input type="checkbox" data-name="Оклейка кузова винилом" data-from="750000" data-zones="body"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Оклейка кузова винилом</span><span class="pr">от 750 000 ₸</span></label>
       </fieldset>
       <fieldset class="grp">
         <legend><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>Полировка</legend>
-        <label class="opt"><input type="checkbox" data-name="Полировка кузова" data-from="80000"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Полировка кузова</span><span class="pr">от 80 000 ₸</span></label><label class="opt"><input type="checkbox" data-name="Полировка фар" data-from="10000"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Полировка фар</span><span class="pr">от 10 000 ₸</span></label>
+        <label class="opt"><input type="checkbox" data-name="Полировка кузова" data-from="80000" data-zones="body"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Полировка кузова</span><span class="pr">от 80 000 ₸</span></label><label class="opt"><input type="checkbox" data-name="Полировка фар" data-from="10000" data-zones="headlights"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Полировка фар</span><span class="pr">от 10 000 ₸</span></label>
       </fieldset>
       <fieldset class="grp">
         <legend><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h6a2 2 0 0 1 2 2v7H9a2 2 0 0 1-2-2z"/><path d="M5 13h12l1 4H6z"/><path d="M8 17v3M16 17v3"/></svg>Салон</legend>
-        <label class="opt"><input type="checkbox" data-name="Реставрация кожи" data-from="25000"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Реставрация кожи</span><span class="pr">от 25 000 ₸</span></label><label class="opt"><input type="checkbox" data-name="Перетяжка салона" data-from="80000"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Перетяжка салона</span><span class="pr">от 80 000 ₸</span></label><label class="opt"><input type="checkbox" data-name="Перетяжка руля" data-from="30000"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Перетяжка руля</span><span class="pr">от 30 000 ₸</span></label>
+        <label class="opt"><input type="checkbox" data-name="Реставрация кожи" data-from="25000" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Реставрация кожи</span><span class="pr">от 25 000 ₸</span></label><label class="opt"><input type="checkbox" data-name="Перетяжка салона" data-from="80000" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Перетяжка салона</span><span class="pr">от 80 000 ₸</span></label><label class="opt"><input type="checkbox" data-name="Перетяжка руля" data-from="30000" data-zones="steering"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Перетяжка руля</span><span class="pr">от 30 000 ₸</span></label>
       </fieldset>
       <fieldset class="grp">
         <legend><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15l3-8h10l3 8z"/><path d="M4 15v3h16v-3"/><path d="M9 7l-1.5 8M15 7l1.5 8"/></svg>Тонировка</legend>
-        <label class="opt"><input type="checkbox" data-name="Тонировка задней части" data-from="35000"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Тонировка задней части</span><span class="pr">от 35 000 ₸</span></label>
+        <label class="opt"><input type="checkbox" data-name="Тонировка задней части" data-from="35000" data-zones="glass_rear"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Тонировка задней части</span><span class="pr">от 35 000 ₸</span></label>
       </fieldset></div>
   </div>
   <div class="total">
     <div class="sum"><span id="cnt">Выберите услуги</span><b id="sum">—</b></div>
     <p class="note">Это минимальные цены из прайса студии. Точная стоимость зависит от модели и состояния — пришлите марку в WhatsApp, мастер ответит.</p>
-    <a class="btn b1" id="send" href="https://wa.me/77080012341" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg>Отправить расчёт в WhatsApp</a>
+    <a class="btn b1 send" data-to="wa" href="https://wa.me/77080012341" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg>Отправить расчёт в WhatsApp</a>
+    
+    
+    <p class="note" id="tgHint" hidden>Текст расчёта скопирован — вставьте его в чат Telegram.</p>
   </div></div>
 </div></section>
 
@@ -139,6 +165,14 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
   <p class="lead">Всё для внешнего вида и салона в одном месте.</p>
   <div class="grid s3"><div class="svc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Защитные плёнки</h3><p>Оклейка кузова полиуретановой плёнкой, люкс пакет или полностью, винил.</p></div></div><div class="svc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg><div><h3>Полировка</h3><p>Полировка кузова и фар.</p></div></div><div class="svc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15l3-8h10l3 8z"/><path d="M4 15v3h16v-3"/><path d="M9 7l-1.5 8M15 7l1.5 8"/></svg><div><h3>Тонировка</h3><p>Тонировка задней части автомобиля.</p></div></div><div class="svc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h6a2 2 0 0 1 2 2v7H9a2 2 0 0 1-2-2z"/><path d="M5 13h12l1 4H6z"/><path d="M8 17v3M16 17v3"/></svg><div><h3>Салон</h3><p>Реставрация кожи, перетяжка салона и руля, ремонт салона.</p></div></div><div class="svc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg><div><h3>Шумоизоляция</h3><p>Шумоизоляция салона.</p></div></div><div class="svc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/></svg><div><h3>Кузовной ремонт</h3><p>Покраска, ремонт вмятин.</p></div></div></div>
 </div></section>
+
+<section><div class="wrap">
+  <h2>Наши работы</h2>
+  <p class="lead">Фото из карточки Tüzeu в 2ГИС.</p>
+  <div class="gal"><button type="button" data-src="img/1.jpg" aria-label="Открыть фото 1"><img src="img/1.jpg" alt="Работа Tüzeu, фото 1" loading="lazy"></button><button type="button" data-src="img/2.jpg" aria-label="Открыть фото 2"><img src="img/2.jpg" alt="Работа Tüzeu, фото 2" loading="lazy"></button><button type="button" data-src="img/3.jpg" aria-label="Открыть фото 3"><img src="img/3.jpg" alt="Работа Tüzeu, фото 3" loading="lazy"></button><button type="button" data-src="img/4.jpg" aria-label="Открыть фото 4"><img src="img/4.jpg" alt="Работа Tüzeu, фото 4" loading="lazy"></button><button type="button" data-src="img/5.jpg" aria-label="Открыть фото 5"><img src="img/5.jpg" alt="Работа Tüzeu, фото 5" loading="lazy"></button><button type="button" data-src="img/6.jpg" aria-label="Открыть фото 6"><img src="img/6.jpg" alt="Работа Tüzeu, фото 6" loading="lazy"></button><button type="button" data-src="img/7.jpg" aria-label="Открыть фото 7"><img src="img/7.jpg" alt="Работа Tüzeu, фото 7" loading="lazy"></button><button type="button" data-src="img/8.jpg" aria-label="Открыть фото 8"><img src="img/8.jpg" alt="Работа Tüzeu, фото 8" loading="lazy"></button><button type="button" data-src="img/9.jpg" aria-label="Открыть фото 9"><img src="img/9.jpg" alt="Работа Tüzeu, фото 9" loading="lazy"></button><button type="button" data-src="img/10.jpg" aria-label="Открыть фото 10"><img src="img/10.jpg" alt="Работа Tüzeu, фото 10" loading="lazy"></button></div>
+  <div class="galhint"><span>Листайте вправо →</span><a href="https://2gis.kz/almaty/firm/70000001086834229/tab/photos" target="_blank" rel="noopener">Все фото в 2ГИС</a></div>
+</div></section>
+<dialog class="lb" id="lb"><img alt=""></dialog>
 
 <section><div class="wrap">
   <h2>Что говорят клиенты</h2>
@@ -152,7 +186,7 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
   <h2>Контакты</h2>
   <div class="info">
     <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div>ул. Жарокова, 289а, Бостандыкский район, Алматы<br><a href="https://2gis.kz/almaty/firm/70000001086834229" target="_blank" rel="noopener">Как доехать</a></div></div>
-    <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><a href="tel:+77080012341">+7 708 001-23-41</a><br><a href="tel:+77772099877">+7 777 209-98-77</a><br><a href="https://instagram.com/Tuzeudetailing" target="_blank" rel="noopener">Instagram</a></div></div>
+    <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><a href="tel:+77080012341">+7 708 001-23-41</a><br><a href="tel:+77772099877">+7 777 209-98-77</a><br><a href="https://wa.me/77080012341" target="_blank" rel="noopener">WhatsApp</a><br><a href="https://instagram.com/Tuzeudetailing" target="_blank" rel="noopener">Instagram</a></div></div>
     <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div>Оплата: картой, наличными, переводом с карты, по QR-коду, через банк</div></div>
   </div>
 </div></section>
@@ -162,13 +196,13 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
   <details><summary>Как узнать точную цену?</summary><p>Выберите услуги в калькуляторе, укажите марку и модель и нажмите «Отправить в WhatsApp». Расчёт придёт в чат.</p></details><details><summary>Как можно оплатить?</summary><p>Картой, наличными, переводом с карты, по QR-коду или через банк.</p></details><details><summary>Где вы находитесь?</summary><p>ул. Жарокова, 289а, Бостандыкский район, Алматы. Маршрут — по кнопке «Как доехать».</p></details>
 </div></section>
 
-<div class="wrap"><footer>© Tüzeu, Алматы. Данные — из открытой карточки 2ГИС. Это демо-концепт, не официальный сайт; удалим по первому запросу.</footer></div>
+<div class="wrap"><footer>© Tüzeu, Алматы. Данные — из открытой карточки 2ГИС. Это демо-концепт, не официальный сайт; удалим по первому запросу. 3D-модель: Toyota Camry 2020, автор ItsDiyor (Sketchfab, CC BY 4.0).</footer></div>
 
 <nav class="bar"><a class="btn b2" href="tel:+77080012341"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Позвонить</a><a class="btn b1" id="barSend" href="#calc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg><span id="barTxt">Узнать цену</span></a></nav>
 
 <script>
 (function(){
-  var WA="https://wa.me/77080012341";
+  var LINK={wa:"https://wa.me/77080012341",tg:""},MAIN="wa",msg='';
   var boxes=[].slice.call(document.querySelectorAll('.opt input'));
   var fmt=function(n){return n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' ₸'};
   function upd(){
@@ -178,12 +212,22 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
     var model=document.getElementById('model').value.trim();
     document.getElementById('cnt').textContent=sel.length?('Выбрано услуг: '+sel.length):'Выберите услуги';
     document.getElementById('sum').textContent=sel.length?('от '+fmt(sum)):'—';
-    var msg='Здравствуйте! Хочу узнать точную стоимость.\nАвто: '+veh+(model?', '+model:'')+
+    msg='Здравствуйте! Хочу узнать точную стоимость.\nАвто: '+veh+(model?', '+model:'')+
       (sel.length?'\nУслуги:\n'+sel.map(function(b){return '— '+b.dataset.name}).join('\n')+'\nПо калькулятору на сайте: от '+fmt(sum):'');
-    var href=WA+'?text='+encodeURIComponent(msg);document.getElementById('send').href=href;
-    var bs=document.getElementById('barSend');bs.href=sel.length?href:'#calc';bs.target=sel.length?'_blank':'';
+    // WhatsApp принимает готовый текст в ссылке; Telegram — нет, поэтому текст копируем при нажатии.
+    if(LINK.wa){var wa=LINK.wa+'?text='+encodeURIComponent(msg);document.querySelector('.send[data-to=wa]').href=wa;}
+    var href=MAIN==='wa'?wa:MAIN==='tg'?LINK.tg:'';
+    var bs=document.getElementById('barSend');bs.href=sel.length&&href?href:'#calc';bs.target=sel.length&&href?'_blank':'';bs.dataset.to=sel.length?MAIN:'';
     document.getElementById('barTxt').textContent=sel.length?('Заявка · от '+fmt(sum)):'Узнать цену';
   }
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-to=tg]');if(!a)return;
+    try{navigator.clipboard.writeText(msg)}catch(_){}document.getElementById('tgHint').hidden=false;});
+  var lb=document.getElementById('lb');
+  if(lb){document.querySelectorAll('.gal button').forEach(function(b){b.addEventListener('click',function(){lb.querySelector('img').src=b.dataset.src;lb.showModal()})});
+    lb.addEventListener('click',function(){lb.close()});}
+  var c3=document.getElementById('car3d');
+  if(c3){var go=function(){import(c3.dataset.src).then(function(m){m.init(c3)}).catch(function(){c3.remove()})};
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:'300px'});io.observe(c3)}else go();}
   document.addEventListener('change',upd);document.getElementById('model').addEventListener('input',upd);upd();
 })();
 </script>
