@@ -122,16 +122,16 @@ input:focus{outline:none;border-color:var(--ac)}
     var hasC=!!(it.prices&&Object.keys(it.prices).length);
     return '<div class="it" data-g="'+gi+'" data-i="'+ii+'">'+
       '<div class="r1"><input type="text" data-f="name" value="'+esc(it.name)+'" placeholder="Название услуги" maxlength="120"><button type="button" class="ic danger" data-act="delItem" aria-label="Удалить услугу">'+ico('trash')+'</button></div>'+
-      '<div class="r2">'+(hasC?'<span class="note">Цена зависит от класса авто</span>':'<div class="price"><input type="number" inputmode="numeric" min="0" step="1000" data-f="from" value="'+(it.from>0?it.from:'')+'" placeholder="0 — по запросу"></div>')+
+      '<div class="r2">'+(hasC?'<span class="note">Цена зависит от класса авто</span>':'<div class="price"><input type="number" inputmode="numeric" min="0" step="1000" data-f="from" value="'+(it.from>0?it.from:'')+'" placeholder="пусто: по запросу"></div>')+
       '<label class="tg"><input type="checkbox" data-act="cls"'+(hasC?' checked':'')+'>По классам</label></div>'+
       (hasC?'<div class="cls">'+CLS.map(function(c){var v=it.prices[c.key];return '<div><label>'+c.name+'</label><div class="price"><input type="number" inputmode="numeric" min="0" step="1000" data-f="p_'+c.key+'" value="'+(v>0?v:'')+'"></div></div>'}).join('')+'</div>':'')+
       '</div>';
   }
   function draw(){
     var h='<header><b>'+esc(NAME)+'</b><small>Редактор сайта</small>'+(SITE?' · <a href="'+esc(SITE)+'" target="_blank" rel="noopener">Открыть сайт</a>':'')+'</header>'+
-      '<h2>Наши работы</h2><p class="lead">Нажмите на фото, чтобы удалить. Новые — плиткой «+» в конце ленты.</p>'+
+      '<h2>Наши работы</h2><p class="lead">Нажмите на фото, чтобы удалить. Новые добавляйте плиткой «+» в конце ленты.</p>'+
       '<div class="gal" id="gal">'+photoTiles()+'</div>'+
-      '<h2>Услуги и цены</h2><p class="lead">Цены «от», в тенге. Пустая цена — «по запросу».</p>'+
+      '<h2>Услуги и цены</h2><p class="lead">Цены «от», в тенге. Пустая цена: «по запросу».</p>'+
       D.groups.map(function(g,gi){return '<div class="grp" data-g="'+gi+'"><div class="gh"><input type="text" data-f="gname" value="'+esc(g.name)+'" placeholder="Раздел" maxlength="60"><button type="button" class="ic danger" data-act="delGroup" aria-label="Удалить раздел">'+ico('trash')+'</button></div>'+
         g.items.map(function(it,ii){return itemHTML(it,gi,ii)}).join('')+
         '<button type="button" class="lnk" data-act="addItem">'+ico('plus')+'Добавить услугу</button></div>'}).join('')+
@@ -183,7 +183,7 @@ input:focus{outline:none;border-color:var(--ac)}
   // ——— фото: сжатие на телефоне до 1600px, webp (или jpeg, если webp не умеет) ———
   document.getElementById('file').addEventListener('change',function(e){
     var fs=[].slice.call(e.target.files||[]);e.target.value='';
-    if(added.length+fs.length>20){msg('За раз — не больше 20 новых фото',true);fs=fs.slice(0,Math.max(0,20-added.length))}
+    if(added.length+fs.length>20){msg('За раз не больше 20 новых фото',true);fs=fs.slice(0,Math.max(0,20-added.length))}
     fs.reduce(function(p,f){return p.then(function(){return shrink(f).then(function(b){added.push({blob:b,url:URL.createObjectURL(b)});redrawGal();setDirty(true)})
       .catch(function(){msg('Не удалось открыть '+f.name,true)})})},Promise.resolve()).then(function(){var g=document.getElementById('gal');g.scrollLeft=g.scrollWidth});
   });
@@ -215,7 +215,7 @@ input:focus{outline:none;border-color:var(--ac)}
     }).then(function(j){
       D=j.data||data;D.photos=D.photos||[];added.forEach(function(a){URL.revokeObjectURL(a.url)});added=[];removed=[];sel=-1;
       busy=false;draw();setDirty(false);haptic('light');
-      msg(DEV?'Проверка: данные готовы (без отправки)':'Сохранено. На сайте — примерно через минуту.');
+      msg(DEV?'Проверка: данные готовы (без отправки)':'Сохранено. На сайте появится примерно через минуту.');
       try{TG.HapticFeedback.notificationOccurred('success')}catch(_){}
     }).catch(function(e){busy=false;setDirty(true);msg(e.message||'Не удалось сохранить',true)})
       .then(function(){document.getElementById('saveBtn').textContent='Сохранить';if(TG&&TG.MainButton)TG.MainButton.hideProgress()});

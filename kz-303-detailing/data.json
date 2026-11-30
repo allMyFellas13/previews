@@ -1,0 +1,192 @@
+{
+ "v": 1,
+ "name": "303 Detailing",
+ "classes": [
+  {
+   "key": "sedan",
+   "name": "Седан"
+  },
+  {
+   "key": "suv",
+   "name": "Кроссовер"
+  },
+  {
+   "key": "jeep",
+   "name": "Внедорожник"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Защитные плёнки",
+   "icon": "shield",
+   "items": [
+    {
+     "name": "PREMIUM-пакет",
+     "from": 800000,
+     "zones": [
+      "body"
+     ]
+    },
+    {
+     "name": "LUX-пакет",
+     "from": 240000,
+     "zones": [
+      "risk"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Полировка и керамика",
+   "icon": "sparkle",
+   "items": [
+    {
+     "name": "Полировка всего кузова нанесением керамики",
+     "from": 120000,
+     "zones": [
+      "body"
+     ]
+    },
+    {
+     "name": "Частичная полировка",
+     "from": 5000,
+     "zones": [
+      "risk"
+     ]
+    },
+    {
+     "name": "Нанесение керамики на кузов",
+     "from": 0,
+     "zones": [
+      "body"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Тонировка",
+   "icon": "window",
+   "items": [
+    {
+     "name": "Тонировка стекол задней полусферы",
+     "from": 0,
+     "zones": [
+      "glass_rear"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Салон и химчистка",
+   "icon": "seat",
+   "items": [
+    {
+     "name": "Химчистка с разбором",
+     "from": 0,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Химчистка без разбора",
+     "from": 0,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Перетяжка салона, руля",
+     "from": 0,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Покраска кожи салона, руля",
+     "from": 0,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Покраска глянцевых деталей салона",
+     "from": 0,
+     "zones": [
+      "interior"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Шумоизоляция",
+   "icon": "sound",
+   "items": [
+    {
+     "name": "Шумоизоляция кузова",
+     "from": 0,
+     "zones": [
+      "doors"
+     ]
+    },
+    {
+     "name": "Шумоизоляция торпеды",
+     "from": 0,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Шумоизоляция арок",
+     "from": 0,
+     "zones": [
+      "fenders_f",
+      "fenders_r"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Стёкла",
+   "icon": "window",
+   "items": [
+    {
+     "name": "Ремонт сколов лобового стекла",
+     "from": 0,
+     "zones": [
+      "windshield"
+     ]
+    },
+    {
+     "name": "Ремонт трещин лобового стекла",
+     "from": 0,
+     "zones": [
+      "windshield"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Кузовной ремонт",
+   "icon": "wrench",
+   "items": [
+    {
+     "name": "Удаление вмятин без покраса по технологии PDR",
+     "from": 0,
+     "zones": [
+      "doors"
+     ]
+    }
+   ]
+  }
+ ],
+ "photos": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg",
+  "7.jpg",
+  "8.jpg"
+ ]
+}

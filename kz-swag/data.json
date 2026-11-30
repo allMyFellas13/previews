@@ -1,0 +1,140 @@
+{
+ "v": 1,
+ "name": "Swag",
+ "classes": [
+  {
+   "key": "sedan",
+   "name": "Седан"
+  },
+  {
+   "key": "suv",
+   "name": "Кроссовер"
+  },
+  {
+   "key": "jeep",
+   "name": "Внедорожник"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Защитные плёнки",
+   "icon": "shield",
+   "items": [
+    {
+     "name": "Оклейка",
+     "from": 30000,
+     "zones": []
+    }
+   ]
+  },
+  {
+   "name": "Полировка и керамика",
+   "icon": "sparkle",
+   "items": [
+    {
+     "name": "Полировка",
+     "from": 50000,
+     "zones": [
+      "body"
+     ]
+    },
+    {
+     "name": "Керамика",
+     "from": 20000,
+     "zones": [
+      "body"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Тонировка",
+   "icon": "window",
+   "items": [
+    {
+     "name": "Тонировка",
+     "from": 30000,
+     "zones": [
+      "glass_all"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Салон и химчистка",
+   "icon": "seat",
+   "items": [
+    {
+     "name": "Химчистка",
+     "from": 50000,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Перетяжка салона",
+     "from": 10000,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Перетяжка потолка",
+     "from": 80000,
+     "zones": [
+      "interior"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Шумоизоляция",
+   "icon": "sound",
+   "items": [
+    {
+     "name": "Шумоизоляция",
+     "from": 50000,
+     "zones": [
+      "doors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Кузовной ремонт",
+   "icon": "wrench",
+   "items": [
+    {
+     "name": "Выпрямление вмятин",
+     "from": 10000,
+     "zones": [
+      "doors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Другие услуги",
+   "icon": "check",
+   "items": [
+    {
+     "name": "Пошив чехлов",
+     "from": 100000,
+     "zones": []
+    }
+   ]
+  }
+ ],
+ "photos": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg",
+  "7.jpg",
+  "8.jpg",
+  "9.jpg",
+  "10.jpg"
+ ]
+}

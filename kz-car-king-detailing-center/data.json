@@ -1,0 +1,178 @@
+{
+ "v": 1,
+ "name": "Car King Detailing Center",
+ "classes": [
+  {
+   "key": "sedan",
+   "name": "Седан"
+  },
+  {
+   "key": "suv",
+   "name": "Кроссовер"
+  },
+  {
+   "key": "jeep",
+   "name": "Внедорожник"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Защитные плёнки",
+   "icon": "shield",
+   "items": [
+    {
+     "name": "Защита порогов плёнкой",
+     "from": 12000,
+     "zones": [
+      "sills"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Полировка и керамика",
+   "icon": "sparkle",
+   "items": [
+    {
+     "name": "Полировка кузова",
+     "from": 15000,
+     "zones": [
+      "body"
+     ]
+    },
+    {
+     "name": "Трехэтапная полировка",
+     "from": 60000,
+     "zones": [
+      "body"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Тонировка",
+   "icon": "window",
+   "items": [
+    {
+     "name": "Тонировка",
+     "from": 15000,
+     "zones": [
+      "glass_all"
+     ]
+    },
+    {
+     "name": "Демонтаж тонировочной пленки",
+     "from": 5000,
+     "zones": [
+      "glass_all"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Салон и химчистка",
+   "icon": "seat",
+   "items": [
+    {
+     "name": "Химчистка с разбором салона",
+     "from": 60000,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Химчистка салона без разбора",
+     "from": 40000,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Защита салона плёнкой",
+     "from": 20000,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Покраска кожи",
+     "from": 15000,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Ремонт кожи салона",
+     "from": 20000,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Реставрация дверных карт",
+     "from": 10000,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Перетяжка потолка и дверных карт",
+     "from": 20000,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Перетяжка потолка",
+     "from": 60000,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Перетяжка руля",
+     "from": 20000,
+     "zones": [
+      "interior"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Шумоизоляция",
+   "icon": "sound",
+   "items": [
+    {
+     "name": "Шумоизоляция",
+     "from": 50000,
+     "zones": [
+      "interior"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Другие услуги",
+   "icon": "check",
+   "items": [
+    {
+     "name": "Установка магнитофонов камер заднего вида",
+     "from": 10000,
+     "zones": []
+    }
+   ]
+  }
+ ],
+ "photos": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg",
+  "7.jpg",
+  "8.jpg",
+  "9.jpg",
+  "10.jpg"
+ ]
+}

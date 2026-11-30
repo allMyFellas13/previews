@@ -1,0 +1,130 @@
+{
+ "v": 1,
+ "name": "Voko Detailing",
+ "classes": [
+  {
+   "key": "sedan",
+   "name": "Седан"
+  },
+  {
+   "key": "suv",
+   "name": "Кроссовер"
+  },
+  {
+   "key": "jeep",
+   "name": "Внедорожник"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Защитные плёнки",
+   "icon": "shield",
+   "items": [
+    {
+     "name": "Оклейка кантов дверей и мыльниц",
+     "from": 20000,
+     "zones": [
+      "doors"
+     ]
+    },
+    {
+     "name": "Оклейка фар",
+     "from": 20000,
+     "zones": [
+      "headlights"
+     ]
+    },
+    {
+     "name": "Оклейка порогов и дверных карт",
+     "from": 20000,
+     "zones": [
+      "sills"
+     ]
+    },
+    {
+     "name": "Оклейка LUX пакет",
+     "from": 230000,
+     "zones": [
+      "risk"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Полировка и керамика",
+   "icon": "sparkle",
+   "items": [
+    {
+     "name": "Полировка кузова",
+     "from": 40000,
+     "zones": [
+      "body"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Салон и химчистка",
+   "icon": "seat",
+   "items": [
+    {
+     "name": "Оклейка кузова в круг + салон в подарок",
+     "from": 600000,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Перетяжка руля",
+     "from": 25000,
+     "zones": [
+      "steering"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Кузовной ремонт",
+   "icon": "wrench",
+   "items": [
+    {
+     "name": "PDR пдр выпрямление вмятин без покраски",
+     "from": 5000,
+     "zones": [
+      "doors"
+     ]
+    },
+    {
+     "name": "Ремонт и реставрация фар",
+     "from": 5000,
+     "zones": [
+      "headlights"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Другие услуги",
+   "icon": "check",
+   "items": [
+    {
+     "name": "Установка билэд линз bi led линзы",
+     "from": 0,
+     "zones": []
+    }
+   ]
+  }
+ ],
+ "photos": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg",
+  "7.jpg",
+  "8.jpg",
+  "9.jpg",
+  "10.jpg"
+ ]
+}

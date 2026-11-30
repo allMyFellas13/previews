@@ -1,0 +1,108 @@
+{
+ "v": 1,
+ "name": "Bay detailing studio",
+ "classes": [
+  {
+   "key": "sedan",
+   "name": "Седан"
+  },
+  {
+   "key": "suv",
+   "name": "Кроссовер"
+  },
+  {
+   "key": "jeep",
+   "name": "Внедорожник"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Защитные плёнки",
+   "icon": "shield",
+   "items": [
+    {
+     "name": "Нанесение плёнки",
+     "from": 0,
+     "zones": []
+    }
+   ]
+  },
+  {
+   "name": "Полировка и керамика",
+   "icon": "sparkle",
+   "items": [
+    {
+     "name": "Полировка",
+     "from": 0,
+     "zones": [
+      "body"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Салон и химчистка",
+   "icon": "seat",
+   "items": [
+    {
+     "name": "Химчистка салона",
+     "from": 0,
+     "zones": [
+      "interior"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Шумоизоляция",
+   "icon": "sound",
+   "items": [
+    {
+     "name": "Шумоизоляция салона",
+     "from": 0,
+     "zones": [
+      "interior"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Стёкла",
+   "icon": "window",
+   "items": [
+    {
+     "name": "Защита лобового стекла и салона",
+     "from": 0,
+     "zones": [
+      "windshield"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Другие услуги",
+   "icon": "check",
+   "items": [
+    {
+     "name": "ПДР (Детейлинг услуги)",
+     "from": 0,
+     "zones": []
+    },
+    {
+     "name": "Защитная сетка для радиатора",
+     "from": 0,
+     "zones": []
+    }
+   ]
+  }
+ ],
+ "photos": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg",
+  "7.jpg"
+ ]
+}
