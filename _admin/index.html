@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="api" content="">
+<title>Редактор сайта</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+/* Админка — Telegram Mini App. Открывается по t.me/<бот>/admin?startapp=<slug>.
+   Тот же вид, что у сайта, только всё редактируется. Секретов тут нет: проверку делает Worker. */
+:root{--bg:#0d0f12;--card:#161a1f;--line:#262c34;--tx:#eef1f4;--mu:#9aa3ae;--ac:#f2b233;--ac2:#ffd27a;--red:#e5484d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:0 0 calc(96px + env(safe-area-inset-bottom))}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header{padding:18px 0 6px}
+header b{font-size:20px;display:block}header small{color:var(--mu)}
+header a{color:var(--ac);font-size:14px;font-weight:600}
+h2{font-size:20px;margin:26px 0 4px}
+.lead{color:var(--mu);font-size:14px;margin:0 0 12px}
+.i{width:20px;height:20px;flex:none}
+button{font:inherit;color:inherit}
+/* галерея */
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:10px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scroll-snap-type:x proximity;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.ph{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);scroll-snap-align:start;padding:0;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .del{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.55)}
+.ph.sel .del{display:grid}
+.ph .del span{display:inline-flex;gap:6px;align-items:center;background:var(--red);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.ph.new::after{content:"новое";position:absolute;left:6px;top:6px;background:var(--ac);color:#1a1200;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px}
+.add{display:grid;place-items:center;align-content:center;gap:4px;color:var(--ac);border:1.5px dashed var(--ac);background:transparent;font-size:13px;font-weight:600}
+.add .i{width:30px;height:30px}
+/* услуги */
+.grp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
+.gh{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.gh input{font-weight:700}
+input[type=text],input[type=number],input:not([type]){width:100%;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--tx);padding:10px 11px;font:inherit;font-size:16px}
+input:focus{outline:none;border-color:var(--ac)}
+.it{border-top:1px solid var(--line);padding:10px 0 4px}
+.it:first-of-type{border-top:0}
+.r1{display:grid;grid-template-columns:1fr 40px;gap:8px;align-items:center}
+.r2{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px}
+.price{position:relative}.price input{padding-left:34px;padding-right:28px}
+.price:before{content:"от";position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:14px}
+.price:after{content:"₸";position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--mu)}
+.cls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.cls label{font-size:12px;color:var(--mu)}
+.cls .price:before{content:none}.cls .price input{padding-left:10px}
+.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--mu)}
+.ic.danger{color:var(--red)}
+.tg{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--mu);cursor:pointer;white-space:nowrap}
+.tg input{accent-color:var(--ac);width:18px;height:18px}
+.lnk{display:inline-flex;gap:6px;align-items:center;background:transparent;border:0;color:var(--ac);font-weight:600;padding:8px 0;cursor:pointer}
+.note{color:var(--mu);font-size:12px;margin-top:4px}
+.err{border-color:var(--red)!important}
+/* низ */
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(13,15,18,.95);border-top:1px solid var(--line)}
+.save{width:100%;border:0;border-radius:14px;background:var(--ac);color:#1a1200;font-weight:800;font-size:16px;padding:15px;cursor:pointer}
+.save:disabled{opacity:.5}
+.tg-app .bar{display:none} /* в Telegram — родная MainButton */
+.msg{position:fixed;left:16px;right:16px;top:12px;background:var(--card);border:1px solid var(--ac);border-radius:12px;padding:12px 14px;font-weight:600;font-size:14px;z-index:9;display:none}
+.msg.show{display:block}.msg.bad{border-color:var(--red)}
+.state{padding:60px 0;text-align:center;color:var(--mu)}
+</style>
+</head>
+<body>
+<div class="msg" id="msg"></div>
+<div class="wrap" id="app"><div class="state">Загружаем…</div></div>
+<div class="bar" id="bar" hidden><button class="save" id="saveBtn" type="button">Сохранить</button></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<script>
+(function(){
+  var API=document.querySelector('meta[name=api]').content.replace(/\/$/,'');
+  var W=window.Telegram&&Telegram.WebApp, INIT=W&&W.initData||'', TG=INIT?W:null; // вне Telegram объект есть, но пустой
+  var qs=new URLSearchParams(location.search);
+  var SLUG=(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param)||qs.get('slug')||'';
+  // Без Telegram (локальная проверка): ?slug=<slug>&dev — читаем data.json сайта напрямую, сохранение не шлём
+  var DEV=!INIT&&qs.has('dev');
+  var IC={
+    trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>',
+    image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/>'
+  };
+  var ico=function(n){return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'};
+  var esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
+  var D=null, NAME='', SITE='', added=[], removed=[], sel=-1, dirty=false, busy=false;
+  var CLS=[{key:'sedan',name:'Седан'},{key:'suv',name:'Кроссовер'},{key:'jeep',name:'Внедорожник'}];
+
+  if(TG){TG.ready();TG.expand();document.body.classList.add('tg-app');
+    try{TG.setHeaderColor('#0d0f12');TG.setBackgroundColor('#0d0f12')}catch(_){}}
+
+  function msg(t,bad){var m=document.getElementById('msg');m.textContent=t;m.className='msg show'+(bad?' bad':'');clearTimeout(msg.t);msg.t=setTimeout(function(){m.className='msg'},bad?5000:3500)}
+  function fail(t){document.getElementById('app').innerHTML='<div class="state">'+esc(t)+'</div>'}
+  function setDirty(v){dirty=v;var b=document.getElementById('saveBtn');b.disabled=!v||busy;
+    if(TG&&TG.MainButton){if(v){TG.MainButton.setParams({text:'Сохранить',color:'#f2b233',text_color:'#1a1200'});TG.MainButton.show();TG.MainButton.enable()}else TG.MainButton.hide()}
+    if(TG&&TG.isVersionAtLeast&&TG.isVersionAtLeast('6.2')){v?TG.enableClosingConfirmation():TG.disableClosingConfirmation()}}
+
+  function api(path,body){
+    return fetch(API+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','X-Init-Data':INIT},body:body?JSON.stringify(body):undefined})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw new Error(j.error||('Ошибка '+r.status));return j})});
+  }
+
+  function load(){
+    if(!SLUG)return fail('Откройте редактор по ссылке из Telegram.');
+    var p=DEV?fetch('../'+encodeURIComponent(SLUG)+'/data.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('Нет такого сайта');return r.json()}).then(function(d){return {data:d,name:SLUG,site:'../'+SLUG+'/'}})
+      :(!INIT?Promise.reject(new Error('Откройте редактор внутри Telegram.')):api('/api/data?slug='+encodeURIComponent(SLUG)));
+    p.then(function(j){D=j.data;NAME=j.name||SLUG;SITE=j.site||'';D.groups=D.groups||[];D.photos=D.photos||[];
+      document.getElementById('bar').hidden=false;draw();setDirty(false)})
+     .catch(function(e){fail(e.message)});
+  }
+
+  // ——— отрисовка ———
+  function photoTiles(){
+    var t=D.photos.map(function(p,i){return '<button type="button" class="ph'+(sel===i?' sel':'')+'" data-i="'+i+'"><img src="'+esc(SITE+'img/'+p)+'" alt="" loading="lazy"><span class="del"><span>'+ico('trash')+'Удалить</span></span></button>'});
+    t=t.concat(added.map(function(a,j){var i=D.photos.length+j;return '<button type="button" class="ph new'+(sel===i?' sel':'')+'" data-i="'+i+'"><img src="'+a.url+'" alt=""><span class="del"><span>'+ico('trash')+'Удалить</span></span></button>'}));
+    t.push('<button type="button" class="ph add" id="addPh">'+ico('plus')+'Добавить фото</button>');
+    return t.join('');
+  }
+  function itemHTML(it,gi,ii){
+    var hasC=!!(it.prices&&Object.keys(it.prices).length);
+    return '<div class="it" data-g="'+gi+'" data-i="'+ii+'">'+
+      '<div class="r1"><input type="text" data-f="name" value="'+esc(it.name)+'" placeholder="Название услуги" maxlength="120"><button type="button" class="ic danger" data-act="delItem" aria-label="Удалить услугу">'+ico('trash')+'</button></div>'+
+      '<div class="r2">'+(hasC?'<span class="note">Цена зависит от класса авто</span>':'<div class="price"><input type="number" inputmode="numeric" min="0" step="1000" data-f="from" value="'+(it.from>0?it.from:'')+'" placeholder="0 — по запросу"></div>')+
+      '<label class="tg"><input type="checkbox" data-act="cls"'+(hasC?' checked':'')+'>По классам</label></div>'+
+      (hasC?'<div class="cls">'+CLS.map(function(c){var v=it.prices[c.key];return '<div><label>'+c.name+'</label><div class="price"><input type="number" inputmode="numeric" min="0" step="1000" data-f="p_'+c.key+'" value="'+(v>0?v:'')+'"></div></div>'}).join('')+'</div>':'')+
+      '</div>';
+  }
+  function draw(){
+    var h='<header><b>'+esc(NAME)+'</b><small>Редактор сайта</small>'+(SITE?' · <a href="'+esc(SITE)+'" target="_blank" rel="noopener">Открыть сайт</a>':'')+'</header>'+
+      '<h2>Наши работы</h2><p class="lead">Нажмите на фото, чтобы удалить. Новые — плиткой «+» в конце ленты.</p>'+
+      '<div class="gal" id="gal">'+photoTiles()+'</div>'+
+      '<h2>Услуги и цены</h2><p class="lead">Цены «от», в тенге. Пустая цена — «по запросу».</p>'+
+      D.groups.map(function(g,gi){return '<div class="grp" data-g="'+gi+'"><div class="gh"><input type="text" data-f="gname" value="'+esc(g.name)+'" placeholder="Раздел" maxlength="60"><button type="button" class="ic danger" data-act="delGroup" aria-label="Удалить раздел">'+ico('trash')+'</button></div>'+
+        g.items.map(function(it,ii){return itemHTML(it,gi,ii)}).join('')+
+        '<button type="button" class="lnk" data-act="addItem">'+ico('plus')+'Добавить услугу</button></div>'}).join('')+
+      '<button type="button" class="lnk" data-act="addGroup">'+ico('plus')+'Добавить раздел</button>';
+    document.getElementById('app').innerHTML=h;
+  }
+  function redrawGal(){var g=document.getElementById('gal');var x=g.scrollLeft;g.innerHTML=photoTiles();g.scrollLeft=x}
+
+  // ——— правка услуг ———
+  var app=document.getElementById('app');
+  app.addEventListener('input',function(e){
+    var f=e.target.dataset.f;if(!f)return;
+    var gEl=e.target.closest('[data-g]'),gi=+gEl.dataset.g,g=D.groups[gi];
+    if(f==='gname'){g.name=e.target.value}
+    else{var it=g.items[+e.target.closest('.it').dataset.i];
+      if(f==='name')it.name=e.target.value;
+      else if(f==='from')it.from=Math.max(0,Math.round(+e.target.value||0));
+      else if(f.indexOf('p_')===0){it.prices[f.slice(2)]=Math.max(0,Math.round(+e.target.value||0));
+        var v=CLS.map(function(c){return it.prices[c.key]}).filter(function(x){return x>0});it.from=v.length?Math.min.apply(null,v):0}}
+    e.target.classList.remove('err');setDirty(true);
+  });
+  app.addEventListener('change',function(e){
+    if(e.target.dataset.act!=='cls')return;
+    var gi=+e.target.closest('[data-g]').dataset.g,it=D.groups[gi].items[+e.target.closest('.it').dataset.i];
+    if(e.target.checked){it.prices={};CLS.forEach(function(c){it.prices[c.key]=it.from||0})}else delete it.prices;
+    draw();setDirty(true);
+  });
+  app.addEventListener('click',function(e){
+    var ph=e.target.closest('.ph');
+    if(ph){
+      if(ph.id==='addPh'){document.getElementById('file').click();return}
+      var i=+ph.dataset.i;
+      if(sel===i&&e.target.closest('.del span')){ // «Удалить»
+        if(i<D.photos.length){removed.push(D.photos[i]);D.photos.splice(i,1)}else{var a=added.splice(i-D.photos.length,1)[0];URL.revokeObjectURL(a.url)}
+        sel=-1;redrawGal();setDirty(true);haptic('medium');return}
+      sel=sel===i?-1:i;redrawGal();return;
+    }
+    var b=e.target.closest('[data-act]');if(!b||b.type==='checkbox')return;
+    var act=b.dataset.act, gEl=b.closest('[data-g]'), gi=gEl?+gEl.dataset.g:-1;
+    if(act==='addItem'){D.groups[gi].items.push({name:'',from:0});draw();var ins=app.querySelectorAll('[data-g="'+gi+'"] .it input[data-f=name]');ins[ins.length-1].focus()}
+    else if(act==='delItem'){var ii=+b.closest('.it').dataset.i,nm=D.groups[gi].items[ii].name||'услугу';
+      confirmAsk('Удалить «'+nm+'»?',function(){D.groups[gi].items.splice(ii,1);draw();setDirty(true)})}
+    else if(act==='addGroup'){D.groups.push({name:'',icon:'check',items:[{name:'',from:0}]});draw();var gs=app.querySelectorAll('input[data-f=gname]');gs[gs.length-1].focus()}
+    else if(act==='delGroup'){confirmAsk('Удалить раздел «'+(D.groups[gi].name||'')+'» со всеми услугами?',function(){D.groups.splice(gi,1);draw();setDirty(true)})}
+  });
+  function confirmAsk(t,ok){if(TG&&TG.showConfirm&&TG.isVersionAtLeast&&TG.isVersionAtLeast('6.2'))TG.showConfirm(t,function(y){if(y)ok()});else if(confirm(t))ok()}
+  function haptic(k){try{TG.HapticFeedback.impactOccurred(k)}catch(_){}}
+
+  // ——— фото: сжатие на телефоне до 1600px, webp (или jpeg, если webp не умеет) ———
+  document.getElementById('file').addEventListener('change',function(e){
+    var fs=[].slice.call(e.target.files||[]);e.target.value='';
+    if(added.length+fs.length>20){msg('За раз — не больше 20 новых фото',true);fs=fs.slice(0,Math.max(0,20-added.length))}
+    fs.reduce(function(p,f){return p.then(function(){return shrink(f).then(function(b){added.push({blob:b,url:URL.createObjectURL(b)});redrawGal();setDirty(true)})
+      .catch(function(){msg('Не удалось открыть '+f.name,true)})})},Promise.resolve()).then(function(){var g=document.getElementById('gal');g.scrollLeft=g.scrollWidth});
+  });
+  function shrink(f){
+    return new Promise(function(res,rej){var img=new Image(),u=URL.createObjectURL(f);
+      img.onload=function(){URL.revokeObjectURL(u);var k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+        var c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        c.toBlob(function(b){if(b&&b.type==='image/webp')return res(b);c.toBlob(function(j){j?res(j):rej()},'image/jpeg',0.84)},'image/webp',0.82)};
+      img.onerror=function(){URL.revokeObjectURL(u);rej()};img.src=u});
+  }
+  function b64(blob){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.readAsDataURL(blob)})}
+
+  // ——— сохранение ———
+  function valid(){
+    var ok=true;
+    app.querySelectorAll('input[data-f=name],input[data-f=gname]').forEach(function(i){if(!i.value.trim()){i.classList.add('err');ok=false}});
+    if(!ok)msg('Заполните названия, отмеченные красным',true);
+    return ok;
+  }
+  function save(){
+    if(busy||!dirty||!valid())return;
+    busy=true;setDirty(true);document.getElementById('saveBtn').textContent='Сохраняем…';
+    if(TG&&TG.MainButton)TG.MainButton.showProgress();
+    var data={v:1,classes:D.classes||CLS,groups:D.groups.map(function(g){return {name:g.name.trim(),icon:g.icon||'check',items:g.items.map(function(it){var o={name:it.name.trim(),from:+it.from||0};if(it.prices)o.prices=it.prices;if(it.zones)o.zones=it.zones;return o})}}),photos:D.photos};
+    Promise.all(added.map(function(a){return b64(a.blob).then(function(s){return {type:a.blob.type,b64:s}})})).then(function(add){
+      if(DEV){window.__devSave={slug:SLUG,data:data,add:add.length,remove:removed.slice()};return {data:data,added:[]}}
+      return api('/api/save',{slug:SLUG,data:data,add:add,remove:removed});
+    }).then(function(j){
+      D=j.data||data;D.photos=D.photos||[];added.forEach(function(a){URL.revokeObjectURL(a.url)});added=[];removed=[];sel=-1;
+      busy=false;draw();setDirty(false);haptic('light');
+      msg(DEV?'Проверка: данные готовы (без отправки)':'Сохранено. На сайте — примерно через минуту.');
+      try{TG.HapticFeedback.notificationOccurred('success')}catch(_){}
+    }).catch(function(e){busy=false;setDirty(true);msg(e.message||'Не удалось сохранить',true)})
+      .then(function(){document.getElementById('saveBtn').textContent='Сохранить';if(TG&&TG.MainButton)TG.MainButton.hideProgress()});
+  }
+  document.getElementById('saveBtn').addEventListener('click',save);
+  if(TG&&TG.MainButton)TG.MainButton.onClick(save);
+  load();
+})();
+</script>
+</body>
+</html>
