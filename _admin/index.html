@@ -44,7 +44,7 @@ input:focus{outline:none;border-color:var(--ac)}
 .r2{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px}
 .price{position:relative}.price input{padding-left:34px;padding-right:28px}
 .price:before{content:"от";position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:14px}
-.price:after{content:"₸";position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--mu)}
+.price:after{content:attr(data-cur);position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--mu)}
 .cls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .cls label{font-size:12px;color:var(--mu)}
 .cls .price:before{content:none}.cls .price input{padding-left:10px}
@@ -122,16 +122,16 @@ input:focus{outline:none;border-color:var(--ac)}
     var hasC=!!(it.prices&&Object.keys(it.prices).length);
     return '<div class="it" data-g="'+gi+'" data-i="'+ii+'">'+
       '<div class="r1"><input type="text" data-f="name" value="'+esc(it.name)+'" placeholder="Название услуги" maxlength="120"><button type="button" class="ic danger" data-act="delItem" aria-label="Удалить услугу">'+ico('trash')+'</button></div>'+
-      '<div class="r2">'+(hasC?'<span class="note">Цена зависит от класса авто</span>':'<div class="price"><input type="number" inputmode="numeric" min="0" step="1000" data-f="from" value="'+(it.from>0?it.from:'')+'" placeholder="пусто: по запросу"></div>')+
+      '<div class="r2">'+(hasC?'<span class="note">Цена зависит от класса авто</span>':'<div class="price" data-cur="'+esc(D.cur||'₸')+'"><input type="number" inputmode="numeric" min="0" step="1000" data-f="from" value="'+(it.from>0?it.from:'')+'" placeholder="пусто: по запросу"></div>')+
       '<label class="tg"><input type="checkbox" data-act="cls"'+(hasC?' checked':'')+'>По классам</label></div>'+
-      (hasC?'<div class="cls">'+CLS.map(function(c){var v=it.prices[c.key];return '<div><label>'+c.name+'</label><div class="price"><input type="number" inputmode="numeric" min="0" step="1000" data-f="p_'+c.key+'" value="'+(v>0?v:'')+'"></div></div>'}).join('')+'</div>':'')+
+      (hasC?'<div class="cls">'+CLS.map(function(c){var v=it.prices[c.key];return '<div><label>'+c.name+'</label><div class="price" data-cur="'+esc(D.cur||'₸')+'"><input type="number" inputmode="numeric" min="0" step="1000" data-f="p_'+c.key+'" value="'+(v>0?v:'')+'"></div></div>'}).join('')+'</div>':'')+
       '</div>';
   }
   function draw(){
     var h='<header><b>'+esc(NAME)+'</b><small>Редактор сайта</small>'+(SITE?' · <a href="'+esc(SITE)+'" target="_blank" rel="noopener">Открыть сайт</a>':'')+'</header>'+
       '<h2>Наши работы</h2><p class="lead">Нажмите на фото, чтобы удалить. Новые добавляйте плиткой «+» в конце ленты.</p>'+
       '<div class="gal" id="gal">'+photoTiles()+'</div>'+
-      '<h2>Услуги и цены</h2><p class="lead">Цены «от», в тенге. Пустая цена: «по запросу».</p>'+
+      '<h2>Услуги и цены</h2><p class="lead">Цены «от», в '+(D.cur==='₽'?'рублях':'тенге')+'. Пустая цена: «по запросу».</p>'+
       D.groups.map(function(g,gi){return '<div class="grp" data-g="'+gi+'"><div class="gh"><input type="text" data-f="gname" value="'+esc(g.name)+'" placeholder="Раздел" maxlength="60"><button type="button" class="ic danger" data-act="delGroup" aria-label="Удалить раздел">'+ico('trash')+'</button></div>'+
         g.items.map(function(it,ii){return itemHTML(it,gi,ii)}).join('')+
         '<button type="button" class="lnk" data-act="addItem">'+ico('plus')+'Добавить услугу</button></div>'}).join('')+
