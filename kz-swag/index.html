@@ -137,7 +137,7 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
     <div class="sum"><span id="cnt">Выберите услуги</span><b id="sum">-</b></div>
     <p class="note">Это минимальные цены из прайса студии. Точная стоимость зависит от модели и состояния, пришлите марку в WhatsApp, мастер ответит.</p>
     <a class="btn b1 send" data-to="wa" href="https://wa.me/77077758880" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg>Отправить расчёт в WhatsApp</a>
-    
+    <a class="btn b2 send" data-to="tg" href="https://t.me/+77077758880" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg>Отправить расчёт в Telegram</a>
     
     <p class="note" id="tgHint" hidden>Текст расчёта скопирован, вставьте его в чат Telegram.</p>
   </div></div>
@@ -169,7 +169,7 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
   <h2>Контакты</h2>
   <div class="info">
     <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div>проспект Райымбека, 198Б/1, Алмалинский район, Алматы<br><a href="https://2gis.kz/almaty/firm/70000001063904517" target="_blank" rel="noopener">Как доехать</a></div></div>
-    <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><a href="tel:+77077758880">+7 707 775-88-80</a><br><a href="https://wa.me/77077758880" target="_blank" rel="noopener">WhatsApp</a><br><a href="https://instagram.com/swag.detailing" target="_blank" rel="noopener">Instagram</a></div></div>
+    <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><a href="tel:+77077758880">+7 707 775-88-80</a><br><a href="https://wa.me/77077758880" target="_blank" rel="noopener">WhatsApp</a><br><a href="https://t.me/+77077758880" target="_blank" rel="noopener">Telegram</a><br><a href="https://instagram.com/swag.detailing" target="_blank" rel="noopener">Instagram</a></div></div>
     <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div>Оплата: наличными, переводом с карты, по QR-коду</div></div>
   </div>
 </div></section>
@@ -199,7 +199,7 @@ function calcHTML(D,cls){return D.groups.map(function(g,gi){return '<fieldset cl
 function galHTML(D){return (D.photos||[]).map(function(p,i){return '<button type="button" data-src="img/'+esc(p)+'" aria-label="Открыть фото '+(i+1)+'"><img src="img/'+esc(p)+'" alt="Наша работа, фото '+(i+1)+'" loading="lazy"></button>'}).join('')}
 
   var D=JSON.parse(document.getElementById('D').textContent);
-  var LINK={wa:"https://wa.me/77077758880",tg:""},MAIN="wa",msg='';
+  var LINK={wa:"https://wa.me/77077758880",tg:"https://t.me/+77077758880"},MAIN="wa",msg='';
   var boxes=function(){return [].slice.call(document.querySelectorAll('.opt input'))};
   var clsOn=function(){return hasCls(D)};
   var curCls=function(){var r=document.querySelector('input[name=veh]:checked');return r?r.value:D.classes[0].key};
