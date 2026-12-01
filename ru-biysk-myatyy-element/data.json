@@ -107,7 +107,7 @@
      "name": "Тонировка: полоса на лобовое",
      "from": 1000,
      "zones": [
-      "windshield"
+      "windshield_strip"
      ]
     },
     {
@@ -121,7 +121,7 @@
      "name": "Притемнение задней оптики",
      "from": 2500,
      "zones": [
-      "glass_rear"
+      "taillights"
      ]
     }
    ]
@@ -166,7 +166,9 @@
      "name": "Установка обвесов",
      "from": 8000,
      "zones": [
-      "body"
+      "bumper_f",
+      "bumper_r",
+      "sills"
      ]
     }
    ]

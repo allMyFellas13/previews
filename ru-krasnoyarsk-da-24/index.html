@@ -227,7 +227,7 @@ function galHTML(D){return (D.photos||[]).map(function(p,i){return '<button type
     document.getElementById('sum').textContent=sel.length?(sum>0?'от '+fmt(sum):'по запросу'):'-';
     msg='Здравствуйте! Хочу узнать точную стоимость.'+(auto?'\nАвто: '+auto:'')+
       (sel.length?'\nУслуги:\n'+sel.map(function(b){return '- '+b.dataset.name}).join('\n')+(sum>0?'\nПо калькулятору на сайте: от '+fmt(sum):''):'');
-    // WhatsApp принимает готовый текст в ссылке; Telegram — нет, поэтому текст копируем при нажатии.
+    // WhatsApp принимает готовый текст в ссылке; в Telegram нельзя, поэтому текст копируем при нажатии.
     if(LINK.wa){var wa=LINK.wa+'?text='+encodeURIComponent(msg);document.querySelector('.send[data-to=wa]').href=wa;}
     var href=MAIN==='wa'?wa:MAIN==='tg'?LINK.tg:'';
     var bs=document.getElementById('barSend');bs.href=sel.length&&href?href:'#calc';bs.target=sel.length&&href?'_blank':'';bs.dataset.to=sel.length?MAIN:'';

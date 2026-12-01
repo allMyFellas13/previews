@@ -37,7 +37,8 @@
      "name": "Защита фар и фонарей плёнкой",
      "from": 0,
      "zones": [
-      "headlights"
+      "headlights",
+      "taillights"
      ]
     },
     {
@@ -69,7 +70,8 @@
      "name": "Восстановление оптики",
      "from": 0,
      "zones": [
-      "body"
+      "headlights",
+      "taillights"
      ]
     }
    ]

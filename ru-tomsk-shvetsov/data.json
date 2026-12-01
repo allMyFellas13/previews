@@ -29,7 +29,10 @@
     {
      "name": "Оклейка бронеплёнкой оптики",
      "from": 6500,
-     "zones": []
+     "zones": [
+      "headlights",
+      "taillights"
+     ]
     }
    ]
   },

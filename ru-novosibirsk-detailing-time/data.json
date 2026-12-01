@@ -29,7 +29,9 @@
     {
      "name": "Оклейка передней оптики",
      "from": 5000,
-     "zones": []
+     "zones": [
+      "headlights"
+     ]
     },
     {
      "name": "Оклейка боковых зеркал",
@@ -65,7 +67,8 @@
      "name": "Полировка оптики",
      "from": 2000,
      "zones": [
-      "body"
+      "headlights",
+      "taillights"
      ]
     },
     {

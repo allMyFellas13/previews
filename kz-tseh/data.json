@@ -120,7 +120,8 @@
      "name": "Тонировка оптики",
      "from": 80000,
      "zones": [
-      "glass_all"
+      "headlights",
+      "taillights"
      ]
     }
    ]

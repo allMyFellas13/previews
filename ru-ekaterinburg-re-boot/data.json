@@ -39,7 +39,8 @@
      "name": "Бронирование фар и фонарей",
      "from": 5000,
      "zones": [
-      "headlights"
+      "headlights",
+      "taillights"
      ]
     }
    ]
@@ -65,7 +66,8 @@
      "name": "Тонировка фар и фонарей",
      "from": 5000,
      "zones": [
-      "glass_all"
+      "headlights",
+      "taillights"
      ]
     },
     {
