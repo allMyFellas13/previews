@@ -19,10 +19,33 @@ a{color:inherit}
 header{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:12px}
 .logo{font-weight:800;font-size:22px;letter-spacing:.5px}.logo small{display:block;font-weight:600;font-size:12px;color:var(--mu);letter-spacing:0}
 .hphone{display:none;text-decoration:none;font-weight:700}
-.hero{padding:28px 0 36px}
+/* первый экран: на всю высоту, фото с затемнением */
+.first{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
+.hbg,.hbg img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hbg img{object-fit:cover;object-position:78% center}
+.first::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,15,18,.94) 0%,rgba(13,15,18,.82) 34%,rgba(13,15,18,.3) 56%,rgba(13,15,18,.08) 72%,rgba(13,15,18,.5) 90%,#0d0f12 100%)}
+.first .demo{background:rgba(42,33,16,.85)}
+.hwrap{flex:1;display:flex;flex-direction:column;width:100%;box-sizing:border-box}
+.hero{padding:14px 0 0}
+.first .sub,.first .hl{display:none}
+.h1s{display:block;font-size:17px;font-weight:600;line-height:1.4;color:rgba(238,241,244,.78);margin-top:12px;letter-spacing:0;text-transform:none}
+.first h1{font-size:clamp(36px,10.5vw,60px);text-transform:uppercase;letter-spacing:-.5px;margin:8px 0 22px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.facts li{display:flex;gap:12px;align-items:center}
+.facts b{display:block;font-size:16px;line-height:1.25;color:var(--tx)}
+.facts li>span:last-child,.facts a{color:rgba(238,241,244,.7);font-size:14px;line-height:1.35;text-decoration:none}
+.facts a b{color:var(--tx)}
+.fi{width:40px;height:40px;flex:none;border-radius:10px;border:1px solid rgba(242,178,51,.45);background:rgba(242,178,51,.08);display:grid;place-items:center}
+.fi .i{width:20px;height:20px}
+.fi .star{fill:none}
+.hscroll{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));display:none;flex-direction:column;align-items:center;gap:2px;color:rgba(238,241,244,.85);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.hscroll .i{width:22px;height:22px;color:var(--ac);animation:hdown 1.8s ease-in-out infinite}
+@keyframes hdown{50%{transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.hscroll .i{animation:none}}
+.first+section{border-top:0}
 .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--mu)}
 .badge .star{width:15px;height:15px;fill:var(--ac);stroke:none}
-h1{font-size:clamp(30px,7vw,52px);line-height:1.08;margin:18px 0 14px;font-weight:800}
+h1{font-size:clamp(34px,9vw,58px);line-height:1.05;margin:18px 0 14px;font-weight:800;text-shadow:0 2px 18px rgba(0,0,0,.55)}
 h1 em{font-style:normal;color:var(--ac)}
 .sub{color:var(--mu);font-size:18px;max-width:620px;margin:0}
 .hl{margin-top:18px;display:inline-flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:600}
@@ -116,7 +139,13 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
 .bar .btn{white-space:nowrap;padding:14px 10px;font-size:15px}
 .bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto 1fr;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(13,15,18,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:9}
 @media(min-width:760px){
- body{padding-bottom:0}.bar{display:none}.hphone{display:inline-flex;gap:8px;align-items:center}.hbtn{display:flex}
+ body{padding-bottom:0}.bar{display:none}
+ .first::before{background:linear-gradient(90deg,rgba(13,15,18,.94) 0%,rgba(13,15,18,.8) 32%,rgba(13,15,18,.25) 60%,rgba(13,15,18,0) 100%),linear-gradient(180deg,rgba(13,15,18,.55) 0%,rgba(13,15,18,0) 22%,rgba(13,15,18,0) 72%,#0d0f12 100%)}
+ .hbg img{object-position:100% center}
+ .hero{margin:auto 0;padding:0 0 64px;max-width:520px}
+ .first .hl{display:inline-flex;background:rgba(22,26,31,.7)}
+ .h1s{font-size:20px;margin-top:14px}
+ .hscroll{bottom:26px;display:flex}.hphone{display:inline-flex;gap:8px;align-items:center}.hbtn{display:flex}
 .grid.s3{grid-template-columns:repeat(3,1fr)}.gal{grid-auto-columns:calc(25% - 8px);margin:0;padding:0}.grid.s2{grid-template-columns:repeat(2,1fr)}
  .sheet{width:min(460px,92vw);margin:auto}.sheet .in{border-radius:20px;border-bottom:1px solid var(--line);padding-bottom:16px}
  .calcwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}.side{display:block;position:sticky;top:16px}.side .total{margin-top:0}.info{grid-template-columns:repeat(3,1fr)}
@@ -124,21 +153,33 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
 </style>
 </head>
 <body>
+<div class="first">
+<picture class="hbg">
+  <source media="(min-width:760px)" type="image/webp" srcset="../_assets/hero/d-1280.webp 1280w, ../_assets/hero/d-1920.webp 1920w, ../_assets/hero/d-2560.webp 2560w" sizes="100vw">
+  <source media="(min-width:760px)" srcset="../_assets/hero/d-1280.jpg 1280w, ../_assets/hero/d-1920.jpg 1920w, ../_assets/hero/d-2560.jpg 2560w" sizes="100vw">
+  <source type="image/webp" srcset="../_assets/hero/m-720.webp 720w, ../_assets/hero/m-1080.webp 1080w" sizes="100vw">
+  <img src="../_assets/hero/m-1080.jpg" srcset="../_assets/hero/m-720.jpg 720w, ../_assets/hero/m-1080.jpg 1080w" sizes="100vw" alt="" fetchpriority="high">
+</picture>
 <div class="demo">Демо-концепт, не официальный сайт Re:boot. Удалим по первому запросу.</div>
-<div class="wrap">
+<div class="wrap hwrap">
 <header>
   <div class="logo">Re:boot<small>Тонировочно-установочная студия · Екатеринбург</small></div>
   <a class="hphone" href="tel:+79504430107"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+7 950 443-01-07</a>
 </header>
 
 <div class="hero">
-  <a class="badge" href="https://2gis.ru/ekaterinburg/firm/70000001057168947/tab/reviews" target="_blank" rel="noopener"><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><span>5.0 · 88 оценок в 2ГИС</span></a>
-  <h1><em>Детейлинг</em> в Екатеринбурге: плёнка, полировка, тонировка</h1>
-  <p class="sub">Посчитайте стоимость за минуту и отправьте заявку в Telegram. Оценка 5.0 по 88 оценкам в 2ГИС.</p>
-  
+  <h1><em>Детейлинг</em> в Екатеринбурге<span class="h1s">плёнка, полировка, тонировка</span></h1>
+  <ul class="facts"><li><span class="fi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/></svg></span><span><b>Лучший детейлинг 2023</b>премия 2ГИС</span></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><a href="https://2gis.ru/ekaterinburg/firm/70000001057168947/tab/reviews" target="_blank" rel="noopener"><b>Рейтинг 5.0 в 2ГИС</b>88 оценок, отмечают «сделали качественно»</a></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span><b>Приятные цены</b>так отмечают в отзывах 2ГИС</span></li></ul>
   <div class="hbtn"><a class="btn b1" href="#calc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11v6M8 15h2M12 15h2"/></svg>Рассчитать стоимость</a><a class="btn b2" href="https://t.me/umatovday" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg>Написать в Telegram</a></div>
 </div>
 </div>
+<a class="hscroll" href="#calc">Узнать стоимость<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+</div>
+<script>
+// Высота первого экрана фиксируется один раз: на телефоне при прокрутке прячется адресная строка
+// (особенно во встроенном браузере Telegram), и без этого фото заново масштабируется и «плывёт».
+(function(){var f=document.querySelector('.first'),w=0;function fix(){if(innerWidth!==w){w=innerWidth;f.style.minHeight=innerHeight+'px'}}fix();addEventListener('resize',fix);addEventListener('orientationchange',function(){w=0;setTimeout(fix,300)})})();
+</script>
 
 <section id="calc"><div class="wrap">
   <h2>Сколько стоит</h2>
