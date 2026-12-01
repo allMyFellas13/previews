@@ -22,7 +22,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 /* первый экран: на всю высоту, фото с затемнением */
 .first{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
 .hbg,.hbg img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.hbg img{object-fit:cover;object-position:center center}
+.hbg img{object-fit:cover;object-position:78% center}
 .first::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,15,18,.94) 0%,rgba(13,15,18,.82) 34%,rgba(13,15,18,.3) 56%,rgba(13,15,18,.08) 72%,rgba(13,15,18,.5) 90%,#0d0f12 100%)}
 .first .demo{background:rgba(42,33,16,.85)}
 .hwrap{flex:1;display:flex;flex-direction:column;width:100%;box-sizing:border-box}
