@@ -76,10 +76,13 @@ h2{font-size:clamp(25px,5.4vw,36px);margin:0 0 8px;font-weight:800;line-height:1
 .step button .i{width:18px;height:18px}
 .step output{min-width:44px;text-align:center;font-weight:800}
 .ln-x{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:8px}.ln-x .i{width:18px;height:18px;color:var(--mu)}
-.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 2px}.days::-webkit-scrollbar{display:none}
-.days button{all:unset;cursor:pointer;flex:none;min-width:66px;text-align:center;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}
-.days b{font-size:14px}.days span{font-size:13px;color:var(--mu)}
-.days button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#1a1200}.days button[aria-pressed=true] span{color:#1a1200}.days button:focus-visible{outline:2px solid var(--ac2)}
+.when{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:8px}
+.sel{position:relative;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 28px 9px 11px;cursor:pointer}
+.sel:focus-within{border-color:var(--ac)}
+.sel>span{font-size:12px;color:var(--mu);font-weight:600}
+.sel select{all:unset;font-weight:700;font-size:14.5px;width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;cursor:pointer;color:var(--tx)}
+.sel select option{background:#161a1f;color:#eef1f4}
+.sel .i{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:18px;height:18px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px}
 .seg button{all:unset;cursor:pointer;text-align:center;padding:10px;border-radius:9px;font-weight:700;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--ac);color:#1a1200}
@@ -133,7 +136,7 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
  .hero{margin:auto 0;padding:0 0 70px;max-width:560px}
  .h1s{font-size:20px}.hphone{display:inline-flex;gap:8px;align-items:center}.hbtn{display:flex}.hscroll{display:flex}
  .park{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start}
- .days{flex-wrap:wrap;margin:0;padding:0}.days button{min-width:0;flex:1 0 64px}.days button:nth-child(n+9){display:none}.tabs{margin:0 0 14px;padding:0}.units{gap:14px}.u-tx{padding:12px 14px 14px}.u-tx b{font-size:17px}.u-tx span{font-size:15px}
+.tabs{margin:0 0 14px;padding:0}.units{gap:14px}.u-tx{padding:12px 14px 14px}.u-tx b{font-size:17px}.u-tx span{font-size:15px}
  .ord{margin-top:0;position:sticky;top:16px}
  .steps{grid-template-columns:repeat(3,1fr)}.oth{grid-template-columns:repeat(2,1fr)}.rvs{grid-template-columns:repeat(3,1fr)}.info{grid-template-columns:repeat(3,1fr)}
  .sheet{width:min(460px,92vw);margin:auto}.sheet .in{border-radius:20px;border-bottom:1px solid var(--line);padding-bottom:16px}
@@ -156,7 +159,7 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
 </header>
 <div class="hero">
   <h1><em>Аренда</em> спецтехники в Новосибирске<span class="h1s">самосвалы, погрузчики, экскаватор-погрузчик</span></h1>
-  <ul class="facts"><li><span class="fi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><a href="https://2gis.ru/novosibirsk/firm/141265771929540/tab/reviews" target="_blank" rel="noopener"><b>4.8 в 2ГИС</b>9 оценок клиентов</a></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Каждый день</b>с 8:00 до 20:00</span></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg></span><span><b>Заявка в Telegram</b>техника, часы и адрес в одном сообщении</span></li></ul>
+  <ul class="facts"><li><span class="fi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><a href="https://2gis.ru/novosibirsk/firm/141265771929540/tab/reviews" target="_blank" rel="noopener"><b>4.8 в 2ГИС</b>9 оценок клиентов</a></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Каждый день</b>с 8:00 до 20:00</span></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11v6M8 15h2M12 15h2"/></svg></span><span><b>Самосвал от 2 200 ₽ в час</b>погрузчик от 3 200 ₽, экскаватор-погрузчик от 3 300 ₽</span></li></ul>
   <div class="hbtn"><a class="btn b1" href="#park"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11v6M8 15h2M12 15h2"/></svg>Рассчитать заявку</a><a class="btn b2" href="https://t.me/+79134686112" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg>Написать в Telegram</a></div>
 </div>
 </div>
@@ -176,9 +179,8 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
       <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11v6M8 15h2M12 15h2"/></svg>Ваша заявка</h3>
       <div id="lines"></div>
 
-      <p class="lbl">Когда</p>
-      <div class="days" id="days" role="group" aria-label="Дата"></div>
-      <p class="lbl">Куда</p>
+      <p class="lbl">Когда и куда</p>
+      <div class="when"><label class="sel"><span>Дата</span><select id="day"></select><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label><label class="sel"><span>Время</span><select id="time"></select><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label></div>
       <label class="fld"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><input type="text" id="addr" placeholder="Адрес объекта" autocomplete="street-address"></label>
       <p class="nt"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg>Подачу техники и минимальный заказ уточняйте при заявке.</p>
       
@@ -240,7 +242,7 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
 </div></footer>
 
 <nav class="bar"><a class="btn b2" href="tel:+79134686112"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Позвонить</a><a class="btn b1" id="barSend" href="#park"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg><span id="barTxt">Выбрать технику</span></a></nav>
-<script type="application/json" id="D">{"cur":"₽","fleet":[{"key":"dump","name":"Самосвалы","icon":"truck","items":[{"id":"kamaz","name":"Камаз","photo":"kamaz","cash":2200,"bank":2500,"unit":"час"},{"id":"maz20","name":"МАЗ 20 т","photo":"maz20","cash":2500,"bank":2800,"unit":"час"},{"id":"maz25","name":"МАЗ 25 т","photo":"maz25","cash":2800,"bank":3200,"unit":"час"},{"id":"jac25","name":"JAC 25 т","photo":"jac25","cash":2800,"bank":3200,"unit":"час"}]},{"key":"loader","name":"Погрузчики","icon":"loader","items":[{"id":"load2","name":"Погрузчик, ковш 2 куба","photo":"load2","cash":3200,"bank":3500,"unit":"час"},{"id":"load3","name":"Погрузчик, ковш 3 куба","photo":"load3","cash":4000,"bank":4500,"unit":"час"}]},{"key":"backhoe","name":"Экскаватор-погрузчик","icon":"digger","items":[{"id":"jcb","name":"Экскаватор-погрузчик","photo":"jcb","cash":3300,"bank":3800,"unit":"час"},{"id":"jcb-bur","name":"Экскаватор-погрузчик с буром","photo":"jcb","cash":4000,"bank":4500,"unit":"час"}]}],"minHours":null,"main":"tg","mainName":"Telegram","tg":"https://t.me/+79134686112","wa":"https://wa.me/79139205019"}</script>
+<script type="application/json" id="D">{"cur":"₽","fleet":[{"key":"dump","name":"Самосвалы","icon":"truck","items":[{"id":"kamaz","name":"Камаз","photo":"kamaz","cash":2200,"bank":2500,"unit":"час"},{"id":"maz20","name":"МАЗ 20 т","photo":"maz20","cash":2500,"bank":2800,"unit":"час"},{"id":"maz25","name":"МАЗ 25 т","photo":"maz25","cash":2800,"bank":3200,"unit":"час"},{"id":"jac25","name":"JAC 25 т","photo":"jac25","cash":2800,"bank":3200,"unit":"час"}]},{"key":"loader","name":"Погрузчики","icon":"loader","items":[{"id":"load2","name":"Погрузчик, ковш 2 куба","photo":"load2","cash":3200,"bank":3500,"unit":"час"},{"id":"load3","name":"Погрузчик, ковш 3 куба","photo":"load3","cash":4000,"bank":4500,"unit":"час"}]},{"key":"backhoe","name":"Экскаватор-погрузчик","icon":"digger","items":[{"id":"jcb","name":"Экскаватор-погрузчик","photo":"jcb","cash":3300,"bank":3800,"unit":"час"},{"id":"jcb-bur","name":"Экскаватор-погрузчик с буром","photo":"jcb","cash":4000,"bank":4500,"unit":"час"}]}],"hours":[8,20],"minHours":null,"main":"tg","mainName":"Telegram","tg":"https://t.me/+79134686112","wa":"https://wa.me/79139205019"}</script>
 <script type="application/json" id="IC">{"phone":"<path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2\"/>","chat":"<path d=\"M4 20l1.3-3.9A8 8 0 1 1 8 19z\"/><path d=\"M9 10h.01M12 10h.01M15 10h.01\"/>","pin":"<path d=\"M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/>","star":"<path d=\"M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z\"/>","check":"<path d=\"M5 12l5 5L19 7\"/>","card":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18M7 15h4\"/>","calc":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 11h2M12 11h2M16 11v6M8 15h2M12 15h2\"/>","down":"<path d=\"M6 9l6 6 6-6\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>","award":"<circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"M8.5 14L7 21l5-3 5 3-1.5-7\"/>","truck":"<path d=\"M2 16V8h8l2 4h3V7h5l2 4v5\"/><path d=\"M15 12h7\"/><circle cx=\"6\" cy=\"17\" r=\"2\"/><circle cx=\"18\" cy=\"17\" r=\"2\"/><path d=\"M8 17h8\"/>","loader":"<path d=\"M3 17h2M9 17h3\"/><circle cx=\"7\" cy=\"17\" r=\"2\"/><circle cx=\"15\" cy=\"17\" r=\"2\"/><path d=\"M5 15V9h5l2 3h4v5\"/><path d=\"M16 12l3-4M19 8l2 1-1 6h-3\"/>","digger":"<circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"14\" cy=\"18\" r=\"2\"/><path d=\"M4 16v-5h6l2 3h4v4\"/><path d=\"M8 11V7h3\"/><path d=\"M16 14l3-6 2 1\"/><path d=\"M21 9l-1 4-3-1\"/>","plus":"<path d=\"M12 5v14M5 12h14\"/>","minus":"<path d=\"M5 12h14\"/>","x":"<path d=\"M6 6l12 12M18 6L6 18\"/>","cal":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>","box":"<path d=\"M3 8l9-5 9 5v10l-9 5-9-5z\"/><path d=\"M3 8l9 5 9-5M12 13v10\"/>","snow":"<path d=\"M12 2v20M4 6l16 12M20 6L4 18\"/><path d=\"M9 3l3 3 3-3M9 21l3-3 3 3\"/>","sand":"<path d=\"M3 19h18\"/><path d=\"M5 19l5-9 3 5 2-3 4 7\"/>","home":"<path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M10 20v-5h4v5\"/>","route":"<circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"18\" cy=\"6\" r=\"2\"/><path d=\"M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6\"/>"}</script>
 <script>(function client() {
   var D = JSON.parse(document.getElementById("D").textContent), CUR = D.cur;
@@ -282,31 +284,44 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
     $("barTxt").textContent = has ? "Заявка" + (sum ? " · от " + fmt(sum) : "") : "Выбрать технику";
 
   }
-  function draw() { tabs(); order(); days(); }
+  function draw() { tabs(); order(); }
 
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-tab],[data-id],[data-inc],[data-dec],[data-rm],[data-day]"); if (!t) return;
+    var t = e.target.closest("[data-tab],[data-id],[data-inc],[data-dec],[data-rm]"); if (!t) return;
     if (t.dataset.tab) S.tab = t.dataset.tab;
     else if (t.dataset.id) { var id = t.dataset.id, k = -1; S.order.forEach(function (o, i) { if (o.id === id) k = i; });
       if (k >= 0) S.order.splice(k, 1); else S.order.push({ id: id, h: DEF }); }
     else if (t.dataset.inc) S.order[+t.dataset.inc].h = Math.min(24, S.order[+t.dataset.inc].h + 1);
     else if (t.dataset.dec) S.order[+t.dataset.dec].h = Math.max(MIN, S.order[+t.dataset.dec].h - 1);
     else if (t.dataset.rm) S.order.splice(+t.dataset.rm, 1);
-    else if (t.dataset.day) S.day = S.day === +t.dataset.day ? null : +t.dataset.day;
     draw();
   });
 
   // Дата: не раньше сегодняшней
-  // Дата: кнопки на 10 дней вперёд (сегодня, завтра, дальше день недели и число)
-  var WD = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"], MO = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"], DAYS = [];
-  for (var i = 0; i < 10; i++) { var dd = new Date(); dd.setDate(dd.getDate() + i); DAYS.push({ top: i === 0 ? "Сегодня" : i === 1 ? "Завтра" : WD[dd.getDay()], num: dd.getDate() + " " + MO[dd.getMonth()].slice(0, 3), full: (i === 0 ? "сегодня, " : i === 1 ? "завтра, " : "") + dd.getDate() + " " + MO[dd.getMonth()] }); }
-  function days() { $("days").innerHTML = DAYS.map(function (x, i) { return '<button type="button" data-day="' + i + '" aria-pressed="' + (S.day === i) + '"><b>' + x.top + "</b><span>" + x.num + "</span></button>"; }).join(""); }
+  // Когда: две плашки (дата и время), по умолчанию «сегодня, ближайшее время»; часы из графика фирмы
+  var WD = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"], MO = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  var H0 = D.hours ? D.hours[0] : 0, H1 = D.hours ? D.hours[1] : 24, now = new Date(), DAYS = [];
+  var late = now.getHours() >= H1 - 1;
+  for (var i = late ? 1 : 0; i < 15; i++) { var dd = new Date(); dd.setDate(dd.getDate() + i);
+    var nm = i === 0 ? "Сегодня" : i === 1 ? "Завтра" : i === 2 ? "Послезавтра" : WD[dd.getDay()];
+    DAYS.push({ i: i, label: nm + ", " + dd.getDate() + " " + MO[dd.getMonth()].slice(0, 3), full: (i < 3 ? nm.toLowerCase() + ", " : "") + dd.getDate() + " " + MO[dd.getMonth()] }); }
+  var selD = $("day"), selT = $("time");
+  selD.innerHTML = DAYS.map(function (x, k) { return '<option value="' + k + '">' + x.label + "</option>"; }).join("");
+  function times() {
+    var d = DAYS[+selD.value], o = [], from = H0;
+    if (d.i === 0) { o.push(["asap", "Ближайшее"]); from = Math.max(H0, now.getHours() + 1); }
+    for (var h = from; h < H1; h++) o.push([h, h + ":00"]);
+    var keep = selT.value; selT.innerHTML = o.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + "</option>"; }).join("");
+    if (o.some(function (x) { return String(x[0]) === keep; })) selT.value = keep;
+  }
+  selD.addEventListener("change", times); times();
+  function when() { var d = DAYS[+selD.value], t = selT.value; return d.full + (t === "asap" ? ", как можно скорее" : ", к " + t + ":00"); }
 
   function msg() {
     var sum = 0, L = ["Здравствуйте! Заявка с сайта на аренду техники:"];
     S.order.forEach(function (o) { var it = items[o.id], r = rate(it); sum += r ? r * o.h : 0; L.push("- " + it.name + ", " + o.h + " ч" + (r ? " (" + fmt(r).replace(/\u00a0/g, " ") + "/час)" : "")); });
 
-    if (S.day != null) L.push("Дата: " + DAYS[S.day].full);
+    L.push("Когда: " + when());
     var ad = $("addr").value.trim(); if (ad) L.push("Адрес: " + ad);
     if (sum) L.push("Предварительно по прайсу: от " + fmt(sum).replace(/\u00a0/g, " "));
     L.push("Подскажите, пожалуйста, когда сможете подать технику?");
