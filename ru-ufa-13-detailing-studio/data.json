@@ -1,0 +1,125 @@
+{
+ "v": 1,
+ "cur": "₽",
+ "name": "13 Detailing Studio",
+ "classes": [
+  {
+   "key": "sedan",
+   "name": "Седан"
+  },
+  {
+   "key": "suv",
+   "name": "Кроссовер"
+  },
+  {
+   "key": "jeep",
+   "name": "Внедорожник"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Защитные плёнки",
+   "icon": "shield",
+   "items": [
+    {
+     "name": "Оклейка пленкой автомобиля, бронирование. Винил",
+     "from": 35000,
+     "zones": [
+      "body"
+     ]
+    },
+    {
+     "name": "Антихром",
+     "from": 1500,
+     "zones": []
+    }
+   ]
+  },
+  {
+   "name": "Полировка и керамика",
+   "icon": "sparkle",
+   "items": [
+    {
+     "name": "Полировка, керамика",
+     "from": 13000,
+     "zones": [
+      "body"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Тонировка",
+   "icon": "window",
+   "items": [
+    {
+     "name": "Тонировка",
+     "from": 2500,
+     "zones": [
+      "glass_all"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Салон и химчистка",
+   "icon": "seat",
+   "items": [
+    {
+     "name": "Химчистка",
+     "from": 5000,
+     "zones": [
+      "interior"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Мойка",
+   "icon": "sparkle",
+   "items": [
+    {
+     "name": "Детейлинг мойка",
+     "from": 0,
+     "zones": []
+    }
+   ]
+  },
+  {
+   "name": "Шумоизоляция",
+   "icon": "sound",
+   "items": [
+    {
+     "name": "Шумоизоляция",
+     "from": 0,
+     "zones": [
+      "doors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Стёкла",
+   "icon": "window",
+   "items": [
+    {
+     "name": "Ремонт сколов и трещен",
+     "from": 0,
+     "zones": []
+    }
+   ]
+  }
+ ],
+ "photos": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg",
+  "7.jpg",
+  "8.jpg",
+  "9.jpg",
+  "10.jpg"
+ ]
+}
