@@ -95,6 +95,15 @@ h2{font-size:clamp(24px,5vw,34px);margin:0 0 8px;font-weight:800}
 .grid{display:grid;gap:12px}
 .svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:14px}
 .svc h3{margin:0 0 4px;font-size:18px}.svc p{margin:0;color:var(--mu)}
+.svg{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:42%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px;scroll-padding:0 16px}.svg::-webkit-scrollbar{display:none}
+.sv{position:relative;aspect-ratio:4/5;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);isolation:isolate}
+.sv picture,.sv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.sv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,15,18,0) 40%,rgba(13,15,18,.88) 100%);z-index:1}
+.sv h3{position:absolute;left:14px;right:14px;bottom:12px;margin:0;font-size:17px;line-height:1.2;z-index:2}
+.sv.tm{grid-row:span 2;aspect-ratio:auto}
+.svg.s-few{grid-auto-columns:calc(50% - 5px);overflow:visible}.svg.s-row{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(var(--c),minmax(0,1fr));overflow:visible}.svg.s-row .sv:only-child{aspect-ratio:16/9}
+.sv-ph{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#1f242b,#14171b)}.sv-ph .i{width:40px;height:40px;opacity:.5}
+
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .tags span{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px}
 .tags .i{width:16px;height:16px}
@@ -146,7 +155,9 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
  .first .hl{display:inline-flex;background:rgba(22,26,31,.7)}
  .h1s{font-size:20px;margin-top:14px}
  .hscroll{bottom:26px;display:flex}.hphone{display:inline-flex;gap:8px;align-items:center}.hbtn{display:flex}
-.grid.s3{grid-template-columns:repeat(3,1fr)}.gal{grid-auto-columns:calc(25% - 8px);margin:0;padding:0}.grid.s2{grid-template-columns:repeat(2,1fr)}
+.grid.s3{grid-template-columns:repeat(3,1fr)}
+ .svg{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:14px;margin:0;padding:0;overflow:visible}.sv,.sv.tm{grid-row:auto;aspect-ratio:1/1}.sv.td{grid-row:span 2;aspect-ratio:auto}.svg.s-row .sv{aspect-ratio:16/9}
+ .sv h3{font-size:19px;left:18px;bottom:14px}.sv:hover img{transform:scale(1.04)}.gal{grid-auto-columns:calc(25% - 8px);margin:0;padding:0}.grid.s2{grid-template-columns:repeat(2,1fr)}
  .sheet{width:min(460px,92vw);margin:auto}.sheet .in{border-radius:20px;border-bottom:1px solid var(--line);padding-bottom:16px}
  .calcwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}.side{display:block;position:sticky;top:16px}.side .total{margin-top:0}.info{grid-template-columns:repeat(3,1fr)}
 }
@@ -208,7 +219,7 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
 <section><div class="wrap">
   <h2>Услуги</h2>
   <p class="lead">Всё для внешнего вида и салона в одном месте.</p>
-  <div class="grid s3"><div class="svc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Защитные плёнки</h3><p>Бронирование кузова, Бронирование цветным полиуретаном, Оклейка винилом.</p></div></div><div class="svc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg><div><h3>Полировка и керамика</h3><p>Полировка кузова, Нанесение керамики.</p></div></div><div class="svc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg><div><h3>Шумоизоляция</h3><p>Шумоизоляция салона.</p></div></div><div class="svc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15l3-8h10l3 8z"/><path d="M4 15v3h16v-3"/><path d="M9 7l-1.5 8M15 7l1.5 8"/></svg><div><h3>Стёкла</h3><p>Бронирование лобового стекла, Антидождь, Полировка автостекла.</p></div></div></div>
+  <div class="svg s-few" style="--c:4"><div class="sv"><picture><source type="image/webp" srcset="../_assets/svc/film-600.webp 600w, ../_assets/svc/film-900.webp 900w" sizes="(min-width:760px) 25vw, 42vw"><img src="../_assets/svc/film-600.jpg" srcset="../_assets/svc/film-600.jpg 600w, ../_assets/svc/film-900.jpg 900w" sizes="(min-width:760px) 25vw, 42vw" alt="Защитные плёнки" loading="lazy" decoding="async"></picture><h3>Защитные плёнки</h3></div><div class="sv"><picture><source type="image/webp" srcset="../_assets/svc/polish-600.webp 600w, ../_assets/svc/polish-900.webp 900w" sizes="(min-width:760px) 25vw, 42vw"><img src="../_assets/svc/polish-600.jpg" srcset="../_assets/svc/polish-600.jpg 600w, ../_assets/svc/polish-900.jpg 900w" sizes="(min-width:760px) 25vw, 42vw" alt="Полировка и керамика" loading="lazy" decoding="async"></picture><h3>Полировка и керамика</h3></div><div class="sv"><picture><source type="image/webp" srcset="../_assets/svc/sound-600.webp 600w, ../_assets/svc/sound-900.webp 900w" sizes="(min-width:760px) 25vw, 42vw"><img src="../_assets/svc/sound-600.jpg" srcset="../_assets/svc/sound-600.jpg 600w, ../_assets/svc/sound-900.jpg 900w" sizes="(min-width:760px) 25vw, 42vw" alt="Шумоизоляция" loading="lazy" decoding="async"></picture><h3>Шумоизоляция</h3></div><div class="sv"><picture><source type="image/webp" srcset="../_assets/svc/glass-600.webp 600w, ../_assets/svc/glass-900.webp 900w" sizes="(min-width:760px) 25vw, 42vw"><img src="../_assets/svc/glass-600.jpg" srcset="../_assets/svc/glass-600.jpg 600w, ../_assets/svc/glass-900.jpg 900w" sizes="(min-width:760px) 25vw, 42vw" alt="Стёкла" loading="lazy" decoding="async"></picture><h3>Стёкла</h3></div></div>
 </div></section>
 
 <section id="galSec"><div class="wrap">
