@@ -7,7 +7,7 @@
 <title>Другое Дело: студия детейлинга и химчистки, Тюмень</title>
 <meta name="description" content="Посчитайте стоимость за минуту и отправьте заявку в Telegram. Оценка 4.8 по 71 оценке в 2ГИС.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d0f12;--card:#161a1f;--line:#262c34;--tx:#eef1f4;--mu:#9aa3ae;--ac:#f2b233;--ac2:#ffd27a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -65,8 +65,31 @@ h2{font-size:clamp(24px,5vw,34px);margin:0 0 8px;font-weight:800}
 .chips input:checked+span{background:var(--ac);border-color:var(--ac);color:#1a1200}
 .chips input:focus-visible+span{outline:2px solid var(--ac2)}
 .model{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--tx);padding:13px 14px;font:inherit;margin-bottom:18px}
-.grp{border:0;padding:0;margin:0 0 14px}
-.grp legend{display:flex;gap:8px;align-items:center;font-weight:700;margin-bottom:8px;padding:0}
+.grp{border:0;padding:0;margin:0;min-width:0}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#calcItems{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.gt{position:relative;display:block;width:100%;aspect-ratio:4/3;border:1px solid var(--line);padding:0;border-radius:16px;overflow:hidden;background:var(--bg);color:var(--tx);text-align:left;cursor:pointer;font:inherit;transition:transform .15s,border-color .15s}
+.gt:active{transform:scale(.97)}
+.gt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,15,18,0) 30%,rgba(13,15,18,.92) 100%)}
+.gt-ic::after{display:none}
+.gt-i{position:absolute;top:14px;left:12px;color:var(--ac)}.gt-i .i{width:30px;height:30px}
+.gt-t{position:absolute;left:12px;right:30px;bottom:10px;z-index:1;display:grid;gap:3px}
+.gt-t b{font-size:15px;line-height:1.2}
+.gt-t small{font-size:12.5px;color:var(--ac2)}
+.gt-go{position:absolute;right:8px;bottom:12px;z-index:1;color:var(--mu)}.gt-go .i{width:18px;height:18px}
+.gt-n{position:absolute;top:8px;right:8px;z-index:1;min-width:26px;height:26px;border-radius:13px;background:var(--ac);color:#1a1200;font-weight:800;font-size:13px;display:none;place-items:center;padding:0 8px}
+.grp.has .gt{border-color:var(--ac)}.grp.has .gt-n{display:grid}
+.grp:last-child:nth-child(odd){grid-column:span 2}.grp:last-child:nth-child(odd) .gt{aspect-ratio:8/3}
+.gs{display:none}
+.grp.open .gs{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:84vh;background:var(--card);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px rgba(0,0,0,.5);animation:gsUp .22s ease-out}
+@keyframes gsUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.gs-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-size:19px}
+.gs-x{display:grid;place-items:center;width:38px;height:38px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--tx);cursor:pointer;flex:none}.gs-x .i{width:18px;height:18px}
+.gs-b{overflow:auto;flex:1;overscroll-behavior:contain;margin:0 -2px;padding:0 2px}
+.gs-ok{margin-top:10px;width:100%}
+#gsBack{display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);backdrop-filter:blur(2px)}
+body.gs-on{overflow:hidden}body.gs-on #gsBack{display:block}
 .opt{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer}
 .opt input{position:absolute;opacity:0}
 .box{width:22px;height:22px;border:1.8px solid var(--mu);border-radius:6px;display:grid;place-items:center}
@@ -159,44 +182,253 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
  .svg{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:14px;margin:0;padding:0;overflow:visible}.sv,.sv.tm{grid-row:auto;aspect-ratio:1/1}.sv.td{grid-row:span 2;aspect-ratio:auto}.svg.s-row .sv{aspect-ratio:16/9}
  .sv h3{font-size:19px;left:18px;bottom:14px}.sv:hover img{transform:scale(1.04)}.gal{grid-auto-columns:calc(25% - 8px);margin:0;padding:0}.grid.s2{grid-template-columns:repeat(2,1fr)}
  .sheet{width:min(460px,92vw);margin:auto}.sheet .in{border-radius:20px;border-bottom:1px solid var(--line);padding-bottom:16px}
+ #calcItems{grid-template-columns:repeat(3,1fr);margin-top:0}.grp:last-child:nth-child(odd){grid-column:auto}.grp:last-child:nth-child(odd) .gt{aspect-ratio:4/3}.grp:last-child:nth-child(3n+1){grid-column:span 3}.grp:last-child:nth-child(3n+1) .gt{aspect-ratio:4/1}.grp:last-child:nth-child(3n+2){grid-column:span 2}.grp:last-child:nth-child(3n+2) .gt{aspect-ratio:8/3}.gt:hover{border-color:var(--ac)}.grp.open .gs{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:80vh;border:1px solid var(--line);border-radius:20px;padding:22px;animation:none}
  .calcwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}.side{display:block;position:sticky;top:16px}.side .total{margin-top:0}.info{grid-template-columns:repeat(3,1fr)}
+}
+/* ===== V2 «Зеркальный блеск»: чёрный, хром, блик как на свежей керамике ===== */
+:root{--bg:#07080A;--card:#121417;--line:rgba(226,231,238,.10);--tx:#F2F3F5;--mu:#8D929A;--ac:#D7DBE0;--ac2:#EEF1F4;
+ --chrome:linear-gradient(135deg,#F6F8FA 0%,#AEB4BC 26%,#ECEFF2 46%,#7F858E 66%,#DDE0E4 100%);
+ --glass:radial-gradient(at 12% 0%,rgba(255,255,255,.09),rgba(255,255,255,0) 46%),linear-gradient(165deg,#1C1E22,#0F1013 56%,#17191D);
+ --glass-sh:inset 0 1px 1px rgba(255,255,255,.16),inset 0 -1px 6px rgba(255,255,255,.03),0 10px 30px rgba(0,0,0,.45);
+ --panel:radial-gradient(at 10% 0%,rgba(255,255,255,.06),rgba(255,255,255,0) 52%),linear-gradient(150deg,#16181B,#0C0D0F 58%,#131518);
+ --panel-sh:inset 0 1px 1px rgba(255,255,255,.10),0 12px 34px rgba(0,0,0,.4);
+ --btn:linear-gradient(170deg,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),linear-gradient(135deg,#F4F6F8,#BCC2C9 48%,#E4E7EB 70%,#A4AAB2);
+ --btn-sh:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -2px 5px rgba(90,98,110,.35),0 0 1px rgba(255,255,255,.8),0 0 22px rgba(210,220,235,.14),0 10px 26px rgba(0,0,0,.45);
+ --sel:inset 0 0 0 1px rgba(230,234,240,.7),0 0 26px rgba(205,215,230,.16)}
+*{-webkit-tap-highlight-color:transparent}
+body{font:16px/1.55 Manrope,system-ui,sans-serif;background:radial-gradient(110% 42% at 50% -6%,rgba(205,215,230,.10),rgba(0,0,0,0) 62%) no-repeat,var(--bg)}
+h1,h2,.logo,.gs-h b,.gt-t b,.sum b,.proof b,.sheet h3{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.01em}
+h2{font-size:clamp(22px,6vw,32px);line-height:1.15;margin:0 0 10px;font-weight:500}
+section{border-top:0;padding:46px 0}
+.i{color:var(--ac)}
+.demo,.first .demo{background:#101215;color:var(--mu);font-size:12.5px;border-bottom:1px solid var(--line)}
+/* хромированный текст */
+.chr{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* блик по заголовкам: пробегает один раз, когда блок появляется на экране */
+h2,.htx h1 span:not(.k){background:linear-gradient(100deg,var(--tx) 38%,#fff 46%,#9AA0A8 50%,#fff 54%,var(--tx) 62%) 100% 0/320% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+.htx h1 span:not(.k){background-image:linear-gradient(100deg,#E4E7EB 30%,#fff 44%,#8E949C 50%,#fff 56%,#C9CED4 70%)}
+h2.lit,.htx h1.lit span:not(.k){animation:shine 1.6s cubic-bezier(.3,.6,.2,1) forwards}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+/* первый экран */
+.first::before{display:none}
+header{padding:16px 0 6px}
+.logo{font-size:17px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hcon{display:flex;align-items:center;gap:8px}
+.hphone{display:none;color:var(--tx);font-weight:600;text-decoration:none;margin-right:6px}
+.ib{position:relative;overflow:hidden;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--glass);box-shadow:var(--glass-sh);text-decoration:none;transition:box-shadow .3s,transform .15s}
+.ib .i{width:20px;height:20px}
+.ib.big{width:56px;height:56px;border-radius:18px;flex:none}
+.ib:active{transform:scale(.96)}
+.hero2{display:grid;grid-template-columns:minmax(0,1fr);padding:12px 0 8px}
+.first .htx h1{font-size:clamp(23px,6.6vw,44px);line-height:1.12;margin:14px 0 12px;text-shadow:none;color:var(--tx);text-transform:none;font-weight:300}
+.htx h1 span:not(.k){display:inline-block;font-weight:500;font-size:1.5em;letter-spacing:-.02em;margin-top:4px}
+.htx h1 .k{white-space:nowrap}.htx h1 .k.kw{white-space:normal}
+.hsv{color:var(--mu);font-size:15px;margin:0}.hsv i{font-style:normal;color:var(--ac);opacity:.5;margin:0 3px}
+.first{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
+.first>.wrap{flex:1;display:flex;flex-direction:column;width:100%}
+.hbg2,.hbg2 img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hbg2 img{object-fit:cover;object-position:50% 62%;filter:contrast(1.04);top:-14%}
+.hbg2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,10,.94) 0%,rgba(7,8,10,.78) 30%,rgba(7,8,10,0) 50%,rgba(7,8,10,0) 60%,rgba(7,8,10,.75) 80%,#07080A 100%)}
+.hbg2::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.07) 49%,rgba(255,255,255,0) 58%);transform:translateX(-100%);animation:sweep 2.6s .5s cubic-bezier(.3,.6,.2,1) forwards}
+.hero2{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:8px 0 calc(92px + env(safe-area-inset-bottom))}
+.hero2{justify-content:flex-start}.hero2>.hact{margin-top:auto}
+@media(min-width:760px){.hero2{justify-content:center}.hero2>.hact{margin-top:0}}
+@media(max-width:759px) and (max-height:740px){.hero2>.proof.pd{display:none}body .pwrap{display:block;position:relative;z-index:2;margin-top:calc(-78px - env(safe-area-inset-bottom))}}
+.pwrap{margin-top:-8px}
+@keyframes sweep{to{transform:translateX(100%)}}
+.hact{display:grid;gap:12px;margin-top:4px}
+.hrow{display:grid;grid-template-columns:1fr auto auto;gap:12px}
+.proof{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;padding:16px 8px;border-radius:24px;background:var(--panel);box-shadow:var(--panel-sh)}
+.pf{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--tx);text-align:center}
+.pf+.pf{border-left:1px solid var(--line)}
+.pf-n{display:flex;align-items:center;gap:8px}
+.pf b{font-size:26px;line-height:1;font-weight:500;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pf small{color:var(--mu);font-size:13.5px;line-height:1.3}
+.pf-s{display:flex;gap:2px}.pf-s .star{width:12px;height:12px;fill:var(--ac);stroke:none}
+.lau{width:24px;height:32px;stroke-width:1.4;opacity:.75}.lau.r{transform:scaleX(-1)}
+/* кнопки: хром и тёмное стекло, блик при наведении и нажатии */
+.btn{border-radius:18px;padding:16px 22px;font-weight:600;font-size:16px;position:relative;overflow:hidden;isolation:isolate;transition:box-shadow .35s,transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.big{padding:19px 22px;font-size:17px;border-radius:20px;justify-content:space-between}
+.btn .ar{width:22px;height:22px}
+.b1{background:var(--btn);box-shadow:var(--btn-sh);color:#0B0C0E}.b1 .i{color:#0B0C0E}
+.b2{background:var(--glass);box-shadow:var(--glass-sh);border:0;color:var(--tx)}
+.b1::after,.b2::after,.gt::before,.ib::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 70%);transform:translateX(-130%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.b2::after,.ib::after,.gt::before{background:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.16) 50%,rgba(255,255,255,0) 70%)}
+.b1:hover::after,.b1:active::after,.b2:hover::after,.b2:active::after,.gt:hover::before,.gt:active::before,.gt.lit::before,.ib:hover::after,.ib:active::after{transform:translateX(130%)}
+.b2:hover,.b2:active,.ib:hover,.ib:active{box-shadow:var(--glass-sh),0 0 24px rgba(205,215,230,.14)}
+/* калькулятор */
+.calc{background:var(--panel);box-shadow:var(--panel-sh);border:0;border-radius:26px}
+.lbl{color:var(--mu);font-weight:500;letter-spacing:.6px;font-size:12px}
+.model{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:16px;padding:15px 16px}
+.model:focus{outline:0;border-color:rgba(226,231,238,.45);box-shadow:0 0 0 3px rgba(226,231,238,.08)}
+.chips span{border-color:var(--line);background:rgba(0,0,0,.3);border-radius:14px}
+.chips input:checked+span{background:var(--btn);box-shadow:var(--btn-sh);border-color:transparent;color:#0B0C0E}
+.gt{border:0;border-radius:20px;background:var(--glass);box-shadow:var(--glass-sh)}
+.gt img{filter:none}
+.gt::after{background:linear-gradient(180deg,rgba(7,8,10,0) 25%,rgba(7,8,10,.55) 60%,rgba(7,8,10,.95) 100%)}
+.gt-t b{font-size:14.5px;line-height:1.2;font-weight:500}
+.gt-t small{color:var(--ac)}
+.grp.has .gt{box-shadow:var(--glass-sh),var(--sel)}
+.gt:hover,.gt:active{box-shadow:var(--glass-sh),0 0 24px rgba(205,215,230,.14)}
+.gt-n{background:var(--btn);box-shadow:var(--btn-sh);color:#0B0C0E}
+.grp.open .gs{background:var(--glass);box-shadow:inset 0 1px 1px rgba(255,255,255,.16),0 -20px 60px rgba(0,0,0,.7);border:0;border-radius:26px 26px 0 0}
+.gs-h{font-size:18px}
+.gs-x{background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.opt{border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.25);padding:14px;transition:background .35s,border-color .35s,box-shadow .35s}
+.opt:has(input:checked){border-color:rgba(230,234,240,.5);background:linear-gradient(120deg,rgba(230,234,240,.10),rgba(230,234,240,.02) 60%,rgba(0,0,0,.1));box-shadow:0 0 22px rgba(205,215,230,.08)}
+.box{border-color:#5d636b}
+.opt input:checked~.box{background:var(--btn);border-color:transparent;box-shadow:0 0 10px rgba(220,228,240,.3)}
+.ck{color:#0B0C0E}
+.opt:has(input:checked) .pr{color:var(--tx)}
+.total{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:20px}
+.sum b{font-size:22px;font-weight:500;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.total .btn{font-size:15.5px;padding:16px 14px;white-space:nowrap}
+/* остальные блоки */
+.sv,.rv,.row,details,.tags span{border:0;background:var(--panel);box-shadow:var(--panel-sh)}
+.sv{border-radius:20px}.sv img{filter:none}.rv,details{border-radius:20px}.row{border-radius:18px}
+.sv::after{background:linear-gradient(180deg,rgba(7,8,10,0) 35%,rgba(7,8,10,.92) 100%)}
+.sv h3{font-family:Unbounded,Manrope,sans-serif;font-weight:500;font-size:15px}
+.tags span{border-radius:14px}
+.more,.row a{color:var(--tx)}
+.rv .star{fill:var(--ac)}
+.sheet .in{background:var(--glass);border:0;box-shadow:inset 0 1px 1px rgba(255,255,255,.16)}
+.sh-msg{background:rgba(0,0,0,.4)}
+.sh-ok{background:rgba(226,231,238,.08);border-color:var(--line)}
+footer{border-top:1px solid var(--line)}
+.bar{background:rgba(9,10,12,.9);border-top:1px solid var(--line);backdrop-filter:blur(14px)}
+.bar .btn{border-radius:16px;padding:15px 12px}
+@media(prefers-reduced-motion:reduce){.b1::after,.b2::after,.gt::before,.ib::after,.hcar::after{display:none}h2,.htx h1 span:not(.k){background-position:0 0;animation:none!important}}
+@media(min-width:760px){
+ .hphone{display:inline}
+ .hero2{justify-content:center;max-width:480px;padding:40px 0 70px}
+ .hbg2 img{object-position:70% 50%;top:0}
+ .hbg2::after{background:linear-gradient(90deg,rgba(7,8,10,.95) 0%,rgba(7,8,10,.78) 30%,rgba(7,8,10,.15) 58%,rgba(7,8,10,0) 100%),linear-gradient(180deg,rgba(7,8,10,.6) 0%,rgba(7,8,10,0) 20%,rgba(7,8,10,0) 75%,#07080A 100%)}
+ .htx{margin-bottom:28px}
+ .pwrap .proof{max-width:480px;margin-top:-40px}
+ .first .htx h1{font-size:clamp(24px,2.3vw,32px)}
+ .hact{max-width:460px}.proof{max-width:460px}
+ .calcwrap{align-items:stretch}.side{position:static;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+ #calcItems{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+ #calcItems>.grp{flex:0 0 calc(50% - 6px);grid-column:auto!important}
+ #calcItems:has(>.grp:nth-child(3n):last-child)>.grp{flex-basis:calc(33.333% - 8px)}
+ #calcItems .grp .gt{aspect-ratio:4/3!important}
+ .grp.open .gs{border-radius:26px;box-shadow:inset 0 1px 1px rgba(255,255,255,.16),0 30px 80px rgba(0,0,0,.7)}
+}
+
+.hnav{display:none}.pwrap{display:none}.proof.pd{margin-top:0}
+@media(min-width:760px){
+ .proof.pd{display:grid;max-width:none;margin-top:18px}.pwrap{display:none}
+ .hnav{display:flex;gap:clamp(18px,2.4vw,44px);margin:0 auto 0 clamp(24px,5vw,90px)}
+ .hnav a{color:var(--tx);opacity:.82;text-decoration:none;font-size:clamp(15px,1vw,18px);font-weight:500;transition:opacity .2s}.hnav a:hover{opacity:1}
+ header{padding:22px 0 10px}
+}
+@media(min-width:1100px){
+ .wrap{max-width:2000px;padding:0 clamp(24px,4.5vw,96px)}
+ .logo{font-size:clamp(18px,1.3vw,26px)}
+ .hphone{font-size:clamp(16px,1vw,19px)}
+ .ib{width:clamp(44px,2.8vw,54px);height:clamp(44px,2.8vw,54px);border-radius:16px}
+ .hero2{max-width:min(42vw,900px);padding:clamp(40px,6vh,90px) 0 clamp(50px,8vh,110px)}
+ .first .htx h1{font-size:clamp(30px,3.5vw,76px);font-weight:400}
+ .htx h1 span:not(.k){font-size:1.3em}
+ .hsv{font-size:clamp(16px,1.1vw,21px)}
+ .htx{margin-bottom:clamp(26px,3vh,40px)}
+ .hact{max-width:none;gap:14px}
+ .btn.big{padding:clamp(19px,1.4vw,26px) clamp(22px,1.6vw,30px);font-size:clamp(17px,1.15vw,21px);border-radius:24px}
+ .hrow .btn{font-size:clamp(16px,1.05vw,19px);padding:clamp(16px,1.15vw,22px)}
+ .ib.big{width:clamp(56px,3.9vw,74px);height:auto;border-radius:22px}
+ .proof.pd{padding:clamp(16px,1.3vw,24px) 10px;border-radius:28px}
+ .pf b{font-size:clamp(28px,2.2vw,44px)}.pf small{font-size:clamp(14px,.95vw,17px)}
+ .lau{width:clamp(24px,1.8vw,34px);height:clamp(32px,2.4vw,44px)}
+ h2{font-size:clamp(30px,2.4vw,48px)}
+ .lead{font-size:clamp(16px,1.05vw,19px)}
+}
+@media(min-width:1100px){
+ #calcItems>.grp{flex-basis:calc(25% - 9px)}
+ #calcItems:has(>.grp:nth-child(3):last-child)>.grp,#calcItems:has(>.grp:nth-child(6):last-child)>.grp,#calcItems:has(>.grp:nth-child(9):last-child)>.grp{flex-basis:calc(33.333% - 8px)}
+ .calcwrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,2vw,40px)}
+ .calc{padding:clamp(18px,1.6vw,30px)}
+ .lbl{font-size:clamp(12px,.75vw,14px)}.model{font-size:clamp(16px,1vw,18px);padding:clamp(15px,1.1vw,20px)}
+ .note{font-size:clamp(13px,.85vw,15px)}.sum{font-size:clamp(15px,1vw,18px)}.sum b{font-size:clamp(22px,1.6vw,30px)}
+ .total{padding:clamp(14px,1.2vw,22px)}.total .btn{font-size:clamp(15.5px,1vw,18px);padding:clamp(16px,1.1vw,21px)}
+ .gt-t b{font-size:clamp(14.5px,1vw,19px)}.gt-t small{font-size:clamp(12.5px,.8vw,15px)}
+}
+/* финальные правки 06.12 */
+.rvl{display:block;min-width:0;overflow-wrap:anywhere;text-decoration:none;color:var(--tx);transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s ease}
+.rvc{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mu);font-size:13px;margin-top:12px}.rvgo{color:var(--tx);opacity:.6;transition:opacity .5s ease}
+.rvl:hover{transform:translateY(-3px);box-shadow:var(--panel-sh),0 0 0 1px rgba(226,231,238,.18),0 0 26px rgba(205,215,230,.08)}.rvl:hover .rvgo{opacity:1}
+/* плавные наведения: блик только вперёд, свечение и подъём мягко */
+.b1::after,.b2::after,.gt::before,.ib::after{transition:none;transform:translateX(-130%)}
+@keyframes sheen{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+.b1:hover::after,.b2:hover::after,.ib:hover::after,.gt:hover::before{animation:sheen 1.2s cubic-bezier(.25,.6,.3,1) both}
+.gt.lit::before{animation:sheen 1.5s .15s cubic-bezier(.25,.6,.3,1) both}
+.gt.lit:hover::before{animation:sheen 1.2s cubic-bezier(.25,.6,.3,1) both}
+.btn{transition:box-shadow .6s ease,transform .5s cubic-bezier(.2,.7,.2,1),filter .6s ease}
+.b1:hover{filter:brightness(1.05)}
+.btn:hover,.ib:hover{transform:translateY(-2px)}.btn:active,.ib:active{transform:scale(.98);transition-duration:.15s}
+.ib{transition:box-shadow .6s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.gt{transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s ease}
+.gt img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.gt:hover{transform:translateY(-3px)}.gt:hover img{transform:scale(1.05)}.gt:active{transform:scale(.98);transition-duration:.15s}
+.opt{transition:background .5s ease,border-color .5s ease,box-shadow .5s ease}.opt:hover{border-color:rgba(226,231,238,.28)}
+.hnav a{transition:opacity .5s ease}
+@media(prefers-reduced-motion:reduce){.gt:hover,.btn:hover,.ib:hover,.rvl:hover{transform:none}.gt:hover img{transform:none}}
+@media(min-width:760px){
+ /* блок первого экрана шириной ровно по строке «Детейлинг-центр» */
+ .hero2{width:max-content;max-width:min(100%,900px)}
+ .hero2>*{width:100%;max-width:none}
+ .hsv{white-space:normal}
+}
+@media(min-width:1100px){
+ /* мало услуг (до 4): сетка 2×2 по центру колонки */
+ #calcItems{align-content:center}
+ #calcItems:not(:has(>.grp:nth-child(5))){max-width:780px;margin:0 auto;width:100%}
+ #calcItems:not(:has(>.grp:nth-child(5)))>.grp{flex-basis:calc(50% - 6px)}
 }
 </style>
 </head>
 <body>
 <div class="first">
-<picture class="hbg">
-  <source media="(min-width:760px)" type="image/webp" srcset="../_assets/hero/d-1280.webp 1280w, ../_assets/hero/d-1920.webp 1920w, ../_assets/hero/d-2560.webp 2560w" sizes="100vw">
-  <source media="(min-width:760px)" srcset="../_assets/hero/d-1280.jpg 1280w, ../_assets/hero/d-1920.jpg 1920w, ../_assets/hero/d-2560.jpg 2560w" sizes="100vw">
-  <source type="image/webp" srcset="../_assets/hero/m-720.webp 720w, ../_assets/hero/m-1080.webp 1080w" sizes="100vw">
-  <img src="../_assets/hero/m-1080.jpg" srcset="../_assets/hero/m-720.jpg 720w, ../_assets/hero/m-1080.jpg 1080w" sizes="100vw" alt="" fetchpriority="high">
+<picture class="hbg2">
+  <source media="(min-width:760px)" type="image/webp" srcset="../_assets/hero2/d-1600.webp 1600w, ../_assets/hero2/d-2400.webp 2400w" sizes="100vw">
+  <source media="(min-width:760px)" srcset="../_assets/hero2/d-1600.jpg 1600w, ../_assets/hero2/d-2400.jpg 2400w" sizes="100vw">
+  <source type="image/webp" srcset="../_assets/hero2/m-800.webp 800w, ../_assets/hero2/m-1200.webp 1200w" sizes="100vw">
+  <img src="../_assets/hero2/m-1200.jpg" srcset="../_assets/hero2/m-800.jpg 800w, ../_assets/hero2/m-1200.jpg 1200w" sizes="100vw" alt="" fetchpriority="high">
 </picture>
 <div class="demo">Демо-концепт, не официальный сайт Другое Дело. Удалим по первому запросу.</div>
-<div class="wrap hwrap">
+<div class="wrap">
 <header>
-  <div class="logo">Другое Дело<small>Студия детейлинга и химчистки · Тюмень</small></div>
-  <a class="hphone" href="tel:+79220785365"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+7 922 078-53-65</a>
+  <div class="logo">Другое Дело</div>
+  <nav class="hnav"><a href="#calc">Цены</a><a href="#galSec">Работы</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+  <div class="hcon"><a class="hphone" href="tel:+79220785365">+7 922 078-53-65</a><a class="ib" href="https://wa.me/79220785365" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg></a><a class="ib" href="https://t.me/+79220785365" target="_blank" rel="noopener" aria-label="Telegram"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6.5 2.5L12 20z"/><path d="M9.5 13.5L21 4"/></svg></a></div>
 </header>
-
-<div class="hero">
-  <h1><em>Детейлинг</em> в Тюмени<span class="h1s">плёнка, химчистка салона, мойка</span></h1>
-  <ul class="facts"><li><span class="fi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><a href="https://2gis.ru/tyumen/firm/70000001025622574/tab/reviews" target="_blank" rel="noopener"><b>Рейтинг 4.8 в 2ГИС</b>71 оценка, отмечают «сделали качественно»</a></li><li><span class="fi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Пн–Сб с 7 до 20</b>воскресенье выходной</span></li></ul>
-  <div class="hbtn"><a class="btn b1" href="#calc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11v6M8 15h2M12 15h2"/></svg>Рассчитать стоимость</a><a class="btn b2" href="https://t.me/+79220785365" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg>Написать в Telegram</a></div>
+<div class="hero2">
+  <div class="htx">
+    <h1><span class="k">Детейлинг-центр</span><br><span>Другое Дело</span></h1>
+    <p class="hsv">Плёнка <i>•</i> Химчистка салона <i>•</i> Мойка</p>
+  </div>
+  <div class="hact">
+    <a class="btn b1 big" href="#calc">Рассчитать стоимость<svg class="i ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="hrow"><a class="btn b2" href="https://t.me/+79220785365" target="_blank" rel="noopener">Написать в Telegram</a><a class="ib big" href="tel:+79220785365" aria-label="Позвонить"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><a class="ib big" href="https://wa.me/79220785365" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg></a></div>
+  </div>
+  <div class="proof pd">
+    <a class="pf" href="https://2gis.ru/tyumen/firm/70000001025622574/tab/reviews" target="_blank" rel="noopener"><span class="pf-n"><svg class="i lau" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21.5C9.5 19.5 6.6 14 7.6 6"/><path d="M7.6 7C5.6 6.6 4.6 5 4.8 3C6.8 3.4 7.8 5 7.6 7zM7.4 11.2C5.3 11.4 3.8 10.2 3.4 8.3C5.4 8.1 7 9.3 7.4 11.2zM8.4 15.2C6.4 15.9 4.6 15.1 3.8 13.4C5.8 12.8 7.6 13.5 8.4 15.2zM10.6 18.6C8.9 19.8 7 19.5 5.9 18.1C7.6 16.9 9.5 17.2 10.6 18.6z"/></svg><b>4.8</b><svg class="i lau r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21.5C9.5 19.5 6.6 14 7.6 6"/><path d="M7.6 7C5.6 6.6 4.6 5 4.8 3C6.8 3.4 7.8 5 7.6 7zM7.4 11.2C5.3 11.4 3.8 10.2 3.4 8.3C5.4 8.1 7 9.3 7.4 11.2zM8.4 15.2C6.4 15.9 4.6 15.1 3.8 13.4C5.8 12.8 7.6 13.5 8.4 15.2zM10.6 18.6C8.9 19.8 7 19.5 5.9 18.1C7.6 16.9 9.5 17.2 10.6 18.6z"/></svg></span><span class="pf-s"><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><small>в 2ГИС</small></a>
+    <div class="pf"><span class="pf-n"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 13.6A5.5 5.5 0 0 1 20.5 19"/></svg><b>70+</b></span><small>довольных клиентов</small></div>
+  </div>
 </div>
 </div>
-<a class="hscroll" href="#calc">Узнать стоимость<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </div>
-<script>
-// Высота первого экрана фиксируется один раз: на телефоне при прокрутке прячется адресная строка
-// (особенно во встроенном браузере Telegram), и без этого фото заново масштабируется и «плывёт».
-(function(){var f=document.querySelector('.first'),w=0;function fix(){if(innerWidth!==w){w=innerWidth;f.style.minHeight=innerHeight+'px'}}fix();addEventListener('resize',fix);addEventListener('orientationchange',function(){w=0;setTimeout(fix,300)})})();
-</script>
+<div class="wrap pwrap">
+  <div class="proof">
+    <a class="pf" href="https://2gis.ru/tyumen/firm/70000001025622574/tab/reviews" target="_blank" rel="noopener"><span class="pf-n"><svg class="i lau" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21.5C9.5 19.5 6.6 14 7.6 6"/><path d="M7.6 7C5.6 6.6 4.6 5 4.8 3C6.8 3.4 7.8 5 7.6 7zM7.4 11.2C5.3 11.4 3.8 10.2 3.4 8.3C5.4 8.1 7 9.3 7.4 11.2zM8.4 15.2C6.4 15.9 4.6 15.1 3.8 13.4C5.8 12.8 7.6 13.5 8.4 15.2zM10.6 18.6C8.9 19.8 7 19.5 5.9 18.1C7.6 16.9 9.5 17.2 10.6 18.6z"/></svg><b>4.8</b><svg class="i lau r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21.5C9.5 19.5 6.6 14 7.6 6"/><path d="M7.6 7C5.6 6.6 4.6 5 4.8 3C6.8 3.4 7.8 5 7.6 7zM7.4 11.2C5.3 11.4 3.8 10.2 3.4 8.3C5.4 8.1 7 9.3 7.4 11.2zM8.4 15.2C6.4 15.9 4.6 15.1 3.8 13.4C5.8 12.8 7.6 13.5 8.4 15.2zM10.6 18.6C8.9 19.8 7 19.5 5.9 18.1C7.6 16.9 9.5 17.2 10.6 18.6z"/></svg></span><span class="pf-s"><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><small>в 2ГИС</small></a>
+    <div class="pf"><span class="pf-n"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 13.6A5.5 5.5 0 0 1 20.5 19"/></svg><b>70+</b></span><small>довольных клиентов</small></div>
+</div>
+</div>
 
 <section id="calc"><div class="wrap">
   <h2>Сколько стоит</h2>
-  <p class="lead">Отметьте услуги, увидите ориентир по цене и отправите заявку в Telegram одним нажатием.</p>
-  <div class="car3d" id="car3d" data-src="../_assets/car3d.js"><div class="c3-load">Загружаем 3D-модель…</div><div class="c3-hint">Крутите пальцем, нажмите на деталь</div><div class="c3-toast" aria-live="polite"></div></div>
-  <p class="c3-note">Детали на модели для наглядности. Точный состав работ мастер уточнит по вашему авто.</p>
+  <p class="lead">Нажмите на услугу, отметьте нужное, увидите ориентир по цене и отправите заявку в Telegram одним нажатием.</p>
+  
   <div class="calc">
     <div class="calcwrap">
     <div class="side"><div class="cfg">
@@ -212,15 +444,11 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
     <a class="btn b2 send" data-to="tg" href="https://t.me/+79220785365" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg>Отправить расчёт в Telegram</a>
     
   </div></div>
-    <div id="calcItems"><fieldset class="grp"><legend><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Защитные плёнки</legend><label class="opt"><input type="checkbox" data-k="0-0" data-name="Оклейка защитной пленкой зон риска" data-from="28000" data-zones="risk"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Оклейка защитной пленкой зон риска</span><span class="pr">от 28 000 ₽</span></label></fieldset><fieldset class="grp"><legend><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h6a2 2 0 0 1 2 2v7H9a2 2 0 0 1-2-2z"/><path d="M5 13h12l1 4H6z"/><path d="M8 17v3M16 17v3"/></svg>Салон и химчистка</legend><label class="opt"><input type="checkbox" data-k="1-0" data-name="Реставрация руля" data-from="5000" data-zones="steering"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Реставрация руля</span><span class="pr">от 5 000 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-1" data-name="Реставрация салонов авто" data-from="3000" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Реставрация салонов авто</span><span class="pr">от 3 000 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-2" data-name="Реставрация кожанной мебели" data-from="3000" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Реставрация кожанной мебели</span><span class="pr">от 3 000 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-3" data-name="Химчистка сидений авто" data-from="5000" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Химчистка сидений авто</span><span class="pr">от 5 000 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-4" data-name="Детейлинг чистка салона авто" data-from="14000" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Детейлинг чистка салона авто</span><span class="pr">от 14 000 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-5" data-name="Предподажная подготовка салона авто" data-from="10000" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Предподажная подготовка салона авто</span><span class="pr">от 10 000 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-6" data-name="Озонирование салона авто" data-from="1000" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Озонирование салона авто</span><span class="pr">от 1 000 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-7" data-name="Химчистка дивана" data-from="2500" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Химчистка дивана</span><span class="pr">от 2 500 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-8" data-name="Химчистка матраса" data-from="2500" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Химчистка матраса</span><span class="pr">от 2 500 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-9" data-name="Химчистка штор" data-from="1000" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Химчистка штор</span><span class="pr">от 1 000 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-10" data-name="Химчистка изголовья и боковин кровати" data-from="1500" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Химчистка изголовья и боковин кровати</span><span class="pr">от 1 500 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-11" data-name="Химчистка стульев" data-from="500" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Химчистка стульев</span><span class="pr">от 500 ₽</span></label></fieldset><fieldset class="grp"><legend><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>Мойка</legend><label class="opt"><input type="checkbox" data-k="2-0" data-name="Мойка двигателя" data-from="5000"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Мойка двигателя</span><span class="pr">от 5 000 ₽</span></label></fieldset></div>
+    <div id="calcItems"><fieldset class="grp" data-g="0"><legend class="vh">Защитные плёнки</legend><button type="button" class="gt" aria-haspopup="dialog"><img src="../_assets/svc/film-600.jpg" alt="" loading="lazy" decoding="async"><span class="gt-t"><b>Защитные плёнки</b><small>от 28 000 ₽</small></span><span class="gt-n"></span><span class="gt-go"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><div class="gs" role="dialog" aria-label="Защитные плёнки"><div class="gs-h"><b>Защитные плёнки</b><button type="button" class="gs-x" aria-label="Закрыть"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="gs-b"><label class="opt"><input type="checkbox" data-k="0-0" data-name="Оклейка защитной пленкой зон риска" data-from="28000" data-zones="risk"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Оклейка защитной пленкой зон риска</span><span class="pr">от 28 000 ₽</span></label></div><button type="button" class="btn b1 gs-ok">Готово</button></div></fieldset><fieldset class="grp" data-g="1"><legend class="vh">Салон и химчистка</legend><button type="button" class="gt" aria-haspopup="dialog"><img src="../_assets/svc/interior-600.jpg" alt="" loading="lazy" decoding="async"><span class="gt-t"><b>Салон и химчистка</b><small>от 500 ₽</small></span><span class="gt-n"></span><span class="gt-go"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><div class="gs" role="dialog" aria-label="Салон и химчистка"><div class="gs-h"><b>Салон и химчистка</b><button type="button" class="gs-x" aria-label="Закрыть"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="gs-b"><label class="opt"><input type="checkbox" data-k="1-0" data-name="Реставрация руля" data-from="5000" data-zones="steering"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Реставрация руля</span><span class="pr">от 5 000 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-1" data-name="Реставрация салонов авто" data-from="3000" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Реставрация салонов авто</span><span class="pr">от 3 000 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-2" data-name="Реставрация кожанной мебели" data-from="3000" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Реставрация кожанной мебели</span><span class="pr">от 3 000 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-3" data-name="Химчистка сидений авто" data-from="5000" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Химчистка сидений авто</span><span class="pr">от 5 000 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-4" data-name="Детейлинг чистка салона авто" data-from="14000" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Детейлинг чистка салона авто</span><span class="pr">от 14 000 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-5" data-name="Предподажная подготовка салона авто" data-from="10000" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Предподажная подготовка салона авто</span><span class="pr">от 10 000 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-6" data-name="Озонирование салона авто" data-from="1000" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Озонирование салона авто</span><span class="pr">от 1 000 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-7" data-name="Химчистка дивана" data-from="2500" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Химчистка дивана</span><span class="pr">от 2 500 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-8" data-name="Химчистка матраса" data-from="2500" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Химчистка матраса</span><span class="pr">от 2 500 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-9" data-name="Химчистка штор" data-from="1000" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Химчистка штор</span><span class="pr">от 1 000 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-10" data-name="Химчистка изголовья и боковин кровати" data-from="1500" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Химчистка изголовья и боковин кровати</span><span class="pr">от 1 500 ₽</span></label><label class="opt"><input type="checkbox" data-k="1-11" data-name="Химчистка стульев" data-from="500" data-zones="interior"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Химчистка стульев</span><span class="pr">от 500 ₽</span></label></div><button type="button" class="btn b1 gs-ok">Готово</button></div></fieldset><fieldset class="grp" data-g="2"><legend class="vh">Мойка</legend><button type="button" class="gt" aria-haspopup="dialog"><img src="../_assets/svc/wash-600.jpg" alt="" loading="lazy" decoding="async"><span class="gt-t"><b>Мойка</b><small>от 5 000 ₽</small></span><span class="gt-n"></span><span class="gt-go"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><div class="gs" role="dialog" aria-label="Мойка"><div class="gs-h"><b>Мойка</b><button type="button" class="gs-x" aria-label="Закрыть"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="gs-b"><label class="opt"><input type="checkbox" data-k="2-0" data-name="Мойка двигателя" data-from="5000"><span class="box"><svg class="i ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></span><span class="on">Мойка двигателя</span><span class="pr">от 5 000 ₽</span></label></div><button type="button" class="btn b1 gs-ok">Готово</button></div></fieldset></div>
   </div></div>
 </div></section>
+<div id="gsBack"></div>
 
-<section><div class="wrap">
-  <h2>Услуги</h2>
-  <p class="lead">Всё для внешнего вида и салона в одном месте.</p>
-  <div class="svg s-few" style="--c:3"><div class="sv tm"><picture><source type="image/webp" srcset="../_assets/svc/film-600.webp 600w, ../_assets/svc/film-900.webp 900w" sizes="(min-width:760px) 25vw, 42vw"><img src="../_assets/svc/film-600.jpg" srcset="../_assets/svc/film-600.jpg 600w, ../_assets/svc/film-900.jpg 900w" sizes="(min-width:760px) 25vw, 42vw" alt="Защитные плёнки" loading="lazy" decoding="async"></picture><h3>Защитные плёнки</h3></div><div class="sv"><picture><source type="image/webp" srcset="../_assets/svc/interior-600.webp 600w, ../_assets/svc/interior-900.webp 900w" sizes="(min-width:760px) 25vw, 42vw"><img src="../_assets/svc/interior-600.jpg" srcset="../_assets/svc/interior-600.jpg 600w, ../_assets/svc/interior-900.jpg 900w" sizes="(min-width:760px) 25vw, 42vw" alt="Салон и химчистка" loading="lazy" decoding="async"></picture><h3>Салон и химчистка</h3></div><div class="sv"><picture><source type="image/webp" srcset="../_assets/svc/wash-600.webp 600w, ../_assets/svc/wash-900.webp 900w" sizes="(min-width:760px) 25vw, 42vw"><img src="../_assets/svc/wash-600.jpg" srcset="../_assets/svc/wash-600.jpg 600w, ../_assets/svc/wash-900.jpg 900w" sizes="(min-width:760px) 25vw, 42vw" alt="Мойка" loading="lazy" decoding="async"></picture><h3>Мойка</h3></div></div>
-</div></section>
 
 <section id="galSec"><div class="wrap">
   <h2>Наши работы</h2>
@@ -237,17 +465,17 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
   <div class="sh-row"><button type="button" class="sh-link" id="tgCopy">Скопировать ещё раз</button><button type="button" class="sh-link" id="tgClose">Закрыть</button></div>
 </div></dialog>
 
-<section><div class="wrap">
+<section id="reviews"><div class="wrap">
   <h2>Что говорят клиенты</h2>
   <p class="lead">4.8 из 5 по 71 оценке в 2ГИС. Отзывы дословно.</p>
   <div class="tags"><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Быстро и качественно</span><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Приятный персонал</span><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Сделали качественно</span></div>
-  <div class="grid s2"><figure class="rv"><div class="st"><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></div><blockquote>Много нужных услуг для автовладельцев. Работаю два мастера сами на себя. Качество на уровне👍</blockquote><figcaption>Отзыв в 2ГИС, 29 ноября 2026</figcaption></figure><figure class="rv"><div class="st"><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></div><blockquote>Хочу выразить огромную благодарность Анатолию и его компании, обращаюсь не в первый раз всегда все на высшим уровне ..</blockquote><figcaption>Отзыв в 2ГИС, 23 ноября 2026</figcaption></figure><figure class="rv"><div class="st"><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></div><blockquote>Очень хорошо отчистил нам диван и стулья. Работает быстро, аккуратно и такой шикарный результат. Осталась очень довольна 😊</blockquote><figcaption>Отзыв в 2ГИС, 3 июля 2026</figcaption></figure><figure class="rv"><div class="st"><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></div><blockquote>Убирали запах кошачьей мочи из дивана
+  <div class="grid s2"><a class="rv rvl" href="https://2gis.ru/tyumen/firm/70000001025622574/tab/reviews" target="_blank" rel="noopener"><div class="st"><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></div><blockquote>Много нужных услуг для автовладельцев. Работаю два мастера сами на себя. Качество на уровне👍</blockquote><span class="rvc">Отзыв в 2ГИС, 29 ноября 2026<span class="rvgo">Читать в 2ГИС →</span></span></a><a class="rv rvl" href="https://2gis.ru/tyumen/firm/70000001025622574/tab/reviews" target="_blank" rel="noopener"><div class="st"><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></div><blockquote>Хочу выразить огромную благодарность Анатолию и его компании, обращаюсь не в первый раз всегда все на высшим уровне ..</blockquote><span class="rvc">Отзыв в 2ГИС, 23 ноября 2026<span class="rvgo">Читать в 2ГИС →</span></span></a><a class="rv rvl" href="https://2gis.ru/tyumen/firm/70000001025622574/tab/reviews" target="_blank" rel="noopener"><div class="st"><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></div><blockquote>Очень хорошо отчистил нам диван и стулья. Работает быстро, аккуратно и такой шикарный результат. Осталась очень довольна 😊</blockquote><span class="rvc">Отзыв в 2ГИС, 3 июля 2026<span class="rvgo">Читать в 2ГИС →</span></span></a><a class="rv rvl" href="https://2gis.ru/tyumen/firm/70000001025622574/tab/reviews" target="_blank" rel="noopener"><div class="st"><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></div><blockquote>Убирали запах кошачьей мочи из дивана
 Запах ушел, пахнет прекрасно
-До этого химчистка дивана не помогала, а тут сделали все быстро и профессионально</blockquote><figcaption>Отзыв в 2ГИС, 9 мая 2026</figcaption></figure><figure class="rv"><div class="st"><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></div><blockquote>Обращаюсь не первый раз! Результат как говорится, виден невооруженным взглядом )</blockquote><figcaption>Отзыв в 2ГИС, 30 августа 2025</figcaption></figure><figure class="rv"><div class="st"><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></div><blockquote>Большое спасибо Анатолию за реставрацию руля! Он настоящий профессионал в этом деле. Всё сделано идеально, руль стал как новый.</blockquote><figcaption>Отзыв в 2ГИС, 14 ноября 2024</figcaption></figure></div>
+До этого химчистка дивана не помогала, а тут сделали все быстро и профессионально</blockquote><span class="rvc">Отзыв в 2ГИС, 9 мая 2026<span class="rvgo">Читать в 2ГИС →</span></span></a><a class="rv rvl" href="https://2gis.ru/tyumen/firm/70000001025622574/tab/reviews" target="_blank" rel="noopener"><div class="st"><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></div><blockquote>Обращаюсь не первый раз! Результат как говорится, виден невооруженным взглядом )</blockquote><span class="rvc">Отзыв в 2ГИС, 30 августа 2025<span class="rvgo">Читать в 2ГИС →</span></span></a><a class="rv rvl" href="https://2gis.ru/tyumen/firm/70000001025622574/tab/reviews" target="_blank" rel="noopener"><div class="st"><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg class="i star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></div><blockquote>Большое спасибо Анатолию за реставрацию руля! Он настоящий профессионал в этом деле. Всё сделано идеально, руль стал как новый.</blockquote><span class="rvc">Отзыв в 2ГИС, 14 ноября 2024<span class="rvgo">Читать в 2ГИС →</span></span></a></div>
   <a class="more" href="https://2gis.ru/tyumen/firm/70000001025622574/tab/reviews" target="_blank" rel="noopener">Все 66 отзывов в 2ГИС →</a>
 </div></section>
 
-<section><div class="wrap">
+<section id="contacts"><div class="wrap">
   <h2>Контакты</h2>
   <div class="info">
     <div class="row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div>улица Республики, 206 ст6, Россия, Тюменская область, Тюмень городской округ, Тюмень, Ленинский округ, Тюмень<br><a href="https://2gis.ru/tyumen/firm/70000001025622574" target="_blank" rel="noopener">Как доехать</a></div></div>
@@ -261,14 +489,15 @@ footer{color:var(--mu);font-size:13px;padding:28px 0 20px;border-top:1px solid v
   <details><summary>Как узнать точную цену?</summary><p>Выберите услуги в калькуляторе, укажите марку и модель и нажмите «Отправить в Telegram». Расчёт придёт в чат.</p></details><details><summary>Как можно оплатить?</summary><p>Наличными, через банк, переводом с карты, по QR-коду.</p></details><details><summary>Когда вы работаете?</summary><p>Пн-Сб 07:00-20:00.</p></details><details><summary>Где вы находитесь?</summary><p>улица Республики, 206 ст6, Россия, Тюменская область, Тюмень городской округ, Тюмень, Ленинский округ, Тюмень. Маршрут по кнопке «Как доехать».</p></details>
 </div></section>
 
-<div class="wrap"><footer>© Другое Дело, Тюмень. Данные из открытой карточки 2ГИС. Это демо-концепт, не официальный сайт; удалим по первому запросу. 3D-модель: Toyota Camry 2020, автор ItsDiyor (Sketchfab, CC BY 4.0).</footer></div>
+<div class="wrap"><footer>© Другое Дело, Тюмень. Данные из открытой карточки 2ГИС. Это демо-концепт, не официальный сайт; удалим по первому запросу.</footer></div>
 
 <nav class="bar"><a class="btn b2" href="tel:+79220785365"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Позвонить</a><a class="btn b1" id="barSend" href="#calc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg><span id="barTxt">Узнать цену</span></a></nav>
 
 <script type="application/json" id="D">{"v":1,"cur":"₽","name":"Другое Дело","classes":[{"key":"sedan","name":"Седан"},{"key":"suv","name":"Кроссовер"},{"key":"jeep","name":"Внедорожник"}],"groups":[{"name":"Защитные плёнки","icon":"shield","items":[{"name":"Оклейка защитной пленкой зон риска","from":28000,"zones":["risk"]}]},{"name":"Салон и химчистка","icon":"seat","items":[{"name":"Реставрация руля","from":5000,"zones":["steering"]},{"name":"Реставрация салонов авто","from":3000,"zones":["interior"]},{"name":"Реставрация кожанной мебели","from":3000,"zones":["interior"]},{"name":"Химчистка сидений авто","from":5000,"zones":["interior"]},{"name":"Детейлинг чистка салона авто","from":14000,"zones":["interior"]},{"name":"Предподажная подготовка салона авто","from":10000,"zones":["interior"]},{"name":"Озонирование салона авто","from":1000,"zones":["interior"]},{"name":"Химчистка дивана","from":2500,"zones":["interior"]},{"name":"Химчистка матраса","from":2500,"zones":["interior"]},{"name":"Химчистка штор","from":1000,"zones":["interior"]},{"name":"Химчистка изголовья и боковин кровати","from":1500,"zones":["interior"]},{"name":"Химчистка стульев","from":500,"zones":["interior"]}]},{"name":"Мойка","icon":"sparkle","items":[{"name":"Мойка двигателя","from":5000,"zones":[]}]}],"photos":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg"]}</script>
 <script>
 (function(){
-  var IC={"shield":"<path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/><path d=\"M9 12l2 2 4-4\"/>","sparkle":"<path d=\"M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6\"/>","seat":"<path d=\"M7 4h6a2 2 0 0 1 2 2v7H9a2 2 0 0 1-2-2z\"/><path d=\"M5 13h12l1 4H6z\"/><path d=\"M8 17v3M16 17v3\"/>","window":"<path d=\"M4 15l3-8h10l3 8z\"/><path d=\"M4 15v3h16v-3\"/><path d=\"M9 7l-1.5 8M15 7l1.5 8\"/>","sound":"<path d=\"M4 10v4h4l5 4V6L8 10z\"/><path d=\"M17 9a4 4 0 0 1 0 6\"/>","wrench":"<path d=\"M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z\"/>","check":"<path d=\"M5 12l5 5L19 7\"/>","camera":"<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7l2-3h4l2 3\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>"};
+  var IC={"shield":"<path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/><path d=\"M9 12l2 2 4-4\"/>","sparkle":"<path d=\"M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6\"/>","seat":"<path d=\"M7 4h6a2 2 0 0 1 2 2v7H9a2 2 0 0 1-2-2z\"/><path d=\"M5 13h12l1 4H6z\"/><path d=\"M8 17v3M16 17v3\"/>","window":"<path d=\"M4 15l3-8h10l3 8z\"/><path d=\"M4 15v3h16v-3\"/><path d=\"M9 7l-1.5 8M15 7l1.5 8\"/>","sound":"<path d=\"M4 10v4h4l5 4V6L8 10z\"/><path d=\"M17 9a4 4 0 0 1 0 6\"/>","wrench":"<path d=\"M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z\"/>","check":"<path d=\"M5 12l5 5L19 7\"/>","camera":"<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7l2-3h4l2 3\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>","chev":"<path d=\"M9 6l6 6-6 6\"/>","x":"<path d=\"M6 6l12 12M18 6L6 18\"/>"};
+  var SV={"Защитные плёнки":"film","Полировка и керамика":"polish","Полировка":"polish","Салон и химчистка":"interior","Салон":"interior","Тонировка":"tint","Стёкла":"glass","Шумоизоляция":"sound","Мойка":"wash","Кузовной ремонт":"body"};
   var CUR="₽";
 
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -276,9 +505,13 @@ function fmt(n){return Number(n).toLocaleString('ru-RU').replace(/\s/g,'\u00a0')
 function ico(n,c){return '<svg class="'+(c||'i')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||IC.check)+'</svg>'}
 function hasCls(D){return (D.classes||[]).length>1&&D.groups.some(function(g){return g.items.some(function(it){return it.prices&&Object.keys(it.prices).some(function(k){return it.prices[k]>0})})})}
 function priceOf(it,cls){return it.prices&&it.prices[cls]>0?+it.prices[cls]:+it.from}
-function calcHTML(D,cls){return D.groups.map(function(g,gi){return '<fieldset class="grp"><legend>'+ico(g.icon)+esc(g.name)+'</legend>'+
-  g.items.map(function(it,ii){var p=priceOf(it,cls);return '<label class="opt"><input type="checkbox" data-k="'+gi+'-'+ii+'" data-name="'+esc(it.name)+'" data-from="'+p+'"'+
-  (it.zones&&it.zones.length?' data-zones="'+esc(it.zones.join(','))+'"':'')+'><span class="box">'+ico('check','i ck')+'</span><span class="on">'+esc(it.name)+'</span><span class="pr">'+(p>0?'от '+fmt(p):'по запросу')+'</span></label>'}).join('')+'</fieldset>'}).join('')}
+function calcHTML(D,cls){return D.groups.map(function(g,gi){var k=SV[g.name],min=0;
+  var items=g.items.map(function(it,ii){var p=priceOf(it,cls);if(p>0&&(!min||p<min))min=p;return '<label class="opt"><input type="checkbox" data-k="'+gi+'-'+ii+'" data-name="'+esc(it.name)+'" data-from="'+p+'"'+
+  (it.zones&&it.zones.length?' data-zones="'+esc(it.zones.join(','))+'"':'')+'><span class="box">'+ico('check','i ck')+'</span><span class="on">'+esc(it.name)+'</span><span class="pr">'+(p>0?'от '+fmt(p):'по запросу')+'</span></label>'}).join('');
+  return '<fieldset class="grp" data-g="'+gi+'"><legend class="vh">'+esc(g.name)+'</legend><button type="button" class="gt'+(k?'':' gt-ic')+'" aria-haspopup="dialog">'+
+  (k?'<img src="../_assets/svc/'+k+'-600.jpg" alt="" loading="lazy" decoding="async">':'<span class="gt-i">'+ico(g.icon)+'</span>')+
+  '<span class="gt-t"><b>'+esc(g.name)+'</b><small>'+(min?'от '+fmt(min):'цены по запросу')+'</small></span><span class="gt-n"></span><span class="gt-go">'+ico('chev','i')+'</span></button>'+
+  '<div class="gs" role="dialog" aria-label="'+esc(g.name)+'"><div class="gs-h"><b>'+esc(g.name)+'</b><button type="button" class="gs-x" aria-label="Закрыть">'+ico('x','i')+'</button></div><div class="gs-b">'+items+'</div><button type="button" class="btn b1 gs-ok">Готово</button></div></fieldset>'}).join('')}
 function galHTML(D){return (D.photos||[]).map(function(p,i){return '<button type="button" data-src="img/'+esc(p)+'" aria-label="Открыть фото '+(i+1)+'"><img src="img/'+esc(p)+'" alt="Наша работа, фото '+(i+1)+'" loading="lazy"></button>'}).join('')}
 
   var D=JSON.parse(document.getElementById('D').textContent);
@@ -288,6 +521,7 @@ function galHTML(D){return (D.photos||[]).map(function(p,i){return '<button type
   var curCls=function(){var r=document.querySelector('input[name=veh]:checked');return r?r.value:D.classes[0].key};
   function upd(){
     var sel=boxes().filter(function(b){return b.checked});
+    [].forEach.call(document.querySelectorAll('.grp'),function(g){var n=g.querySelectorAll('.opt input:checked').length;g.classList.toggle('has',n>0);g.querySelector('.gt-n').textContent=n||'';var ok=g.querySelector('.gs-ok');ok.textContent=n?'Готово · выбрано '+n:'Готово'});
     var sum=sel.reduce(function(s,b){return s+ +b.dataset.from},0);
     var r=document.querySelector('input[name=veh]:checked');
     var veh=clsOn()&&r?r.dataset.label:'';
@@ -336,6 +570,12 @@ function galHTML(D){return (D.photos||[]).map(function(p,i){return '<button type
     document.getElementById('tgCopy').addEventListener('click',function(){var c=this;copy(msg).then(function(ok){setCopied(ok);c.textContent=ok?'Скопировано':'Не удалось скопировать';c.classList.toggle('done',ok)})});
     sh.addEventListener('click',function(e){if(e.target===sh)sh.close()});
   }
+  // плитки услуг: нажатие открывает панель с вариантами и ценами
+  var openG=null;
+  function gsClose(){if(!openG)return;openG.classList.remove('open');document.body.classList.remove('gs-on');openG=null}
+  document.addEventListener('click',function(e){var t=e.target.closest('.gt');if(t){gsClose();openG=t.closest('.grp');openG.classList.add('open');document.body.classList.add('gs-on');return}
+    if(e.target.closest('.gs-x,.gs-ok')||e.target.id==='gsBack')gsClose()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')gsClose()});
   var lb=document.getElementById('lb');
   document.getElementById('gal').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;lb.querySelector('img').src=b.dataset.src;lb.showModal()});
   lb.addEventListener('click',function(){lb.close()});
@@ -344,6 +584,12 @@ function galHTML(D){return (D.photos||[]).map(function(p,i){return '<button type
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:'300px'});io.observe(c3)}else go();}
   document.addEventListener('change',function(e){if(e.target.name!=='veh')upd()});document.getElementById('model').addEventListener('input',upd);upd();
 })();
+</script>
+<script>
+(function(){if(!('IntersectionObserver' in window)){[].forEach.call(document.querySelectorAll('h2,.htx h1,.gt'),function(e){e.classList.add('lit')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lit');io.unobserve(e.target)}})},{threshold:.6});
+function watch(){[].forEach.call(document.querySelectorAll('h2,.htx h1,.gt'),function(e){if(!e.classList.contains('lit'))io.observe(e)})}watch();
+new MutationObserver(watch).observe(document.getElementById('calcItems'),{childList:true})})();
 </script>
 </body>
 </html>
