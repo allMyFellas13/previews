@@ -390,6 +390,10 @@ footer{border-top:1px solid var(--line)}
  /* длинное название и строка услуг не раздвигают блок: переносятся внутри ширины «Детейлинг-центр» */
  .hero2 h1>span:not(.k),.hero2 .hsv{display:block;width:min-content;min-width:100%}
 }
+/* длинный тип студии («Тонировочно-установочная студия») тоже не раздвигает блок: ширина не больше строки «Детейлинг-центр» */
+@media(min-width:760px) and (max-width:1099px){.hero2{max-width:min(100%,380px)}}
+@media(min-width:1100px){.hero2{width:min(100%,37vw);max-width:none}}
+@media(min-width:760px){.htx h1 .k.kxs{font-size:.62em;line-height:1.2;display:inline-block;margin-bottom:.25em}}
 @media(min-width:1100px){
  /* мало услуг (до 4): сетка 2×2 по центру колонки */
  #calcItems{align-content:center}
@@ -415,7 +419,7 @@ footer{border-top:1px solid var(--line)}
 </header>
 <div class="hero2">
   <div class="htx">
-    <h1><span class="k kw">Студия профессиональной оклейки и дооснащения автомобилей</span><br><span>INVADER</span></h1>
+    <h1><span class="k kw kxs">Студия профессиональной оклейки и дооснащения автомобилей</span><br><span>INVADER</span></h1>
     <p class="hsv">Плёнка <i>•</i> Полировка <i>•</i> Химчистка салона</p>
   </div>
   <div class="hact">
