@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "cur": "сом",
+ "name": "Auto Toner",
+ "classes": [
+  {
+   "key": "sedan",
+   "name": "Седан"
+  },
+  {
+   "key": "suv",
+   "name": "Кроссовер"
+  },
+  {
+   "key": "jeep",
+   "name": "Внедорожник"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Защитные плёнки",
+   "icon": "shield",
+   "items": [
+    {
+     "name": "Luxfil- (Тонировка)",
+     "from": 2000,
+     "zones": [
+      "glass_all"
+     ],
+     "prices": {
+      "sedan": 2000,
+      "suv": 2000,
+      "jeep": 2000
+     }
+    }
+   ]
+  },
+  {
+   "name": "Тонировка",
+   "icon": "window",
+   "items": [
+    {
+     "name": "Llumar-",
+     "from": 4000,
+     "zones": [
+      "glass_all"
+     ],
+     "prices": {
+      "sedan": 4000,
+      "suv": 4000,
+      "jeep": 4000
+     }
+    }
+   ]
+  },
+  {
+   "name": "Мойка",
+   "icon": "sparkle",
+   "items": [
+    {
+     "name": "(Мойка)",
+     "from": 800,
+     "zones": []
+    },
+    {
+     "name": "",
+     "from": 900,
+     "zones": [],
+     "prices": {
+      "suv": 900,
+      "jeep": 1000
+     }
+    },
+    {
+     "name": "Минивэн",
+     "from": 1200,
+     "zones": []
+    },
+    {
+     "name": "Пикап (Мойка)",
+     "from": 1200,
+     "zones": []
+    }
+   ]
+  }
+ ],
+ "photos": []
+}

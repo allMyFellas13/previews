@@ -1,0 +1,133 @@
+{
+ "v": 1,
+ "cur": "сом",
+ "name": "Diamond detailing",
+ "classes": [
+  {
+   "key": "sedan",
+   "name": "Седан"
+  },
+  {
+   "key": "suv",
+   "name": "Кроссовер"
+  },
+  {
+   "key": "jeep",
+   "name": "Внедорожник"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Защитные плёнки",
+   "icon": "shield",
+   "items": [
+    {
+     "name": "Бронь капота",
+     "from": 21000,
+     "zones": [
+      "hood"
+     ]
+    },
+    {
+     "name": "Бронь зон риска",
+     "from": 49000,
+     "zones": [
+      "risk"
+     ]
+    },
+    {
+     "name": "Оклейка кузова плёнкой",
+     "from": 168000,
+     "zones": [
+      "body"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Полировка и керамика",
+   "icon": "sparkle",
+   "items": [
+    {
+     "name": "Полировка кузова",
+     "from": 7000,
+     "zones": [
+      "body"
+     ]
+    },
+    {
+     "name": "Нанесение керамики",
+     "from": 8400,
+     "zones": [
+      "body"
+     ]
+    },
+    {
+     "name": "Полировка фар",
+     "from": 1400,
+     "zones": [
+      "headlights"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Тонировка",
+   "icon": "window",
+   "items": [
+    {
+     "name": "Тонировка передних стёкол",
+     "from": 4200,
+     "zones": [
+      "glass_side_f"
+     ]
+    },
+    {
+     "name": "Тонировка задней полусферы",
+     "from": 8400,
+     "zones": [
+      "glass_rear"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Салон и химчистка",
+   "icon": "seat",
+   "items": [
+    {
+     "name": "Химчистка салона",
+     "from": 7000,
+     "zones": [
+      "interior"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Мойка",
+   "icon": "sparkle",
+   "items": [
+    {
+     "name": "Детейлинг-мойка",
+     "from": 1100,
+     "zones": []
+    }
+   ]
+  },
+  {
+   "name": "Шумоизоляция",
+   "icon": "sound",
+   "items": [
+    {
+     "name": "Шумоизоляция",
+     "from": 28000,
+     "zones": [
+      "doors"
+     ]
+    }
+   ]
+  }
+ ],
+ "photos": []
+}

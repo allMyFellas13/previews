@@ -1,0 +1,70 @@
+{
+ "v": 1,
+ "cur": "сом",
+ "name": "Suntek",
+ "classes": [
+  {
+   "key": "sedan",
+   "name": "Седан"
+  },
+  {
+   "key": "suv",
+   "name": "Кроссовер"
+  },
+  {
+   "key": "jeep",
+   "name": "Внедорожник"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Защитные плёнки",
+   "icon": "shield",
+   "items": [
+    {
+     "name": "LuxFil (Тонировка)",
+     "from": 3000,
+     "zones": [
+      "glass_all"
+     ]
+    },
+    {
+     "name": "Зона риска 1",
+     "from": 35000,
+     "zones": []
+    },
+    {
+     "name": "Зона риска 2",
+     "from": 50000,
+     "zones": []
+    },
+    {
+     "name": "Зона риска 3",
+     "from": 130000,
+     "zones": []
+    }
+   ]
+  },
+  {
+   "name": "Тонировка",
+   "icon": "window",
+   "items": [
+    {
+     "name": "LLumar.",
+     "from": 6000,
+     "zones": [
+      "glass_all"
+     ]
+    },
+    {
+     "name": "SunTek",
+     "from": 6000,
+     "zones": [
+      "glass_all"
+     ]
+    }
+   ]
+  }
+ ],
+ "photos": []
+}

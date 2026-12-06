@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "cur": "сом",
+ "name": "Auto Estetic",
+ "classes": [
+  {
+   "key": "sedan",
+   "name": "Седан"
+  },
+  {
+   "key": "suv",
+   "name": "Кроссовер"
+  },
+  {
+   "key": "jeep",
+   "name": "Внедорожник"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Защитные плёнки",
+   "icon": "shield",
+   "items": [
+    {
+     "name": "Полная оклейка кузова пленкой Mono ppf- Nar premium",
+     "from": 140000,
+     "zones": [
+      "body"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Тонировка",
+   "icon": "window",
+   "items": [
+    {
+     "name": "Тонировка LLumar",
+     "from": 5500,
+     "zones": [
+      "glass_all"
+     ]
+    }
+   ]
+  }
+ ],
+ "photos": []
+}

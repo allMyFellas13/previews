@@ -1,0 +1,157 @@
+{
+ "v": 1,
+ "cur": "сом",
+ "name": "LLumar",
+ "classes": [
+  {
+   "key": "sedan",
+   "name": "Седан"
+  },
+  {
+   "key": "suv",
+   "name": "Кроссовер"
+  },
+  {
+   "key": "jeep",
+   "name": "Внедорожник"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Защитные плёнки",
+   "icon": "shield",
+   "items": [
+    {
+     "name": "Оклейка в бронепленку в круг",
+     "from": 120000,
+     "zones": []
+    },
+    {
+     "name": "Зона риска 1",
+     "from": 40000,
+     "zones": []
+    },
+    {
+     "name": "Зона риска 2",
+     "from": 65000,
+     "zones": []
+    }
+   ]
+  },
+  {
+   "name": "Полировка и керамика",
+   "icon": "sparkle",
+   "items": [
+    {
+     "name": "Полировка кузова",
+     "from": 10000,
+     "zones": [
+      "body"
+     ]
+    },
+    {
+     "name": "Полировка фар",
+     "from": 1500,
+     "zones": [
+      "headlights"
+     ]
+    },
+    {
+     "name": "Керамика",
+     "from": 6000,
+     "zones": [
+      "body"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Тонировка",
+   "icon": "window",
+   "items": [
+    {
+     "name": "2 двери",
+     "from": 6000,
+     "zones": [
+      "glass_all"
+     ]
+    },
+    {
+     "name": "Задняя полусфера",
+     "from": 13200,
+     "zones": [
+      "glass_rear"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Салон и химчистка",
+   "icon": "seat",
+   "items": [
+    {
+     "name": "Химчистка без разбора",
+     "from": 7000,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Химчистка с разбором",
+     "from": 12000,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Комплекс услуг (полировка, керамика, химчистка)",
+     "from": 25000,
+     "zones": [
+      "interior"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Шумоизоляция",
+   "icon": "sound",
+   "items": [
+    {
+     "name": "Шумоизоляция Стандарт",
+     "from": 20000,
+     "zones": [
+      "doors"
+     ]
+    },
+    {
+     "name": "Шумоизоляция Premium",
+     "from": 120000,
+     "zones": [
+      "doors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Стёкла",
+   "icon": "window",
+   "items": [
+    {
+     "name": "Вкруг кроме лобового",
+     "from": 16500,
+     "zones": [
+      "windshield"
+     ]
+    },
+    {
+     "name": "Оклейка лобового стекла",
+     "from": 19000,
+     "zones": [
+      "windshield"
+     ]
+    }
+   ]
+  }
+ ],
+ "photos": []
+}

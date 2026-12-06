@@ -1,0 +1,105 @@
+{
+ "v": 1,
+ "cur": "сом",
+ "name": "Breeze car detailing",
+ "classes": [
+  {
+   "key": "sedan",
+   "name": "Седан"
+  },
+  {
+   "key": "suv",
+   "name": "Кроссовер"
+  },
+  {
+   "key": "jeep",
+   "name": "Внедорожник"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Защитные плёнки",
+   "icon": "shield",
+   "items": [
+    {
+     "name": "Полная оклейка",
+     "from": 190000,
+     "zones": [
+      "body"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Полировка и керамика",
+   "icon": "sparkle",
+   "items": [
+    {
+     "name": "Полировка",
+     "from": 10000,
+     "zones": [
+      "body"
+     ]
+    },
+    {
+     "name": "Керамика",
+     "from": 8000,
+     "zones": [
+      "body"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Тонировка",
+   "icon": "window",
+   "items": [
+    {
+     "name": "Тонировка",
+     "from": 5000,
+     "zones": [
+      "glass_all"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Салон и химчистка",
+   "icon": "seat",
+   "items": [
+    {
+     "name": "Химчистка салона",
+     "from": 9000,
+     "zones": [
+      "interior"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Шумоизоляция",
+   "icon": "sound",
+   "items": [
+    {
+     "name": "Шумоизоляция",
+     "from": 80000,
+     "zones": [
+      "doors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Другие услуги",
+   "icon": "check",
+   "items": [
+    {
+     "name": "Установка обвесов",
+     "from": 8000,
+     "zones": []
+    }
+   ]
+  }
+ ],
+ "photos": []
+}

@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "cur": "сом",
+ "name": "DT Alim salon",
+ "classes": [
+  {
+   "key": "sedan",
+   "name": "Седан"
+  },
+  {
+   "key": "suv",
+   "name": "Кроссовер"
+  },
+  {
+   "key": "jeep",
+   "name": "Внедорожник"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Полировка и керамика",
+   "icon": "sparkle",
+   "items": [
+    {
+     "name": "Полировка и чистка фар",
+     "from": 1000,
+     "zones": [
+      "headlights"
+     ]
+    },
+    {
+     "name": "Полировка автомобиля",
+     "from": 5000,
+     "zones": [
+      "headlights"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Салон и химчистка",
+   "icon": "seat",
+   "items": [
+    {
+     "name": "Химчистка без разбора",
+     "from": 6000,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Перетяжка 4 сидения",
+     "from": 45000,
+     "zones": [
+      "interior"
+     ]
+    },
+    {
+     "name": "Перетяжка тряпичного салона",
+     "from": 25000,
+     "zones": [
+      "interior"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Кузовной ремонт",
+   "icon": "wrench",
+   "items": [
+    {
+     "name": "Удаления вмятин без покраски",
+     "from": 5000,
+     "zones": [
+      "doors"
+     ]
+    },
+    {
+     "name": "Рихтовка кузова",
+     "from": 2000,
+     "zones": [
+      "body"
+     ]
+    }
+   ]
+  }
+ ],
+ "photos": []
+}

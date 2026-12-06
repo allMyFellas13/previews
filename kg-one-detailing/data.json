@@ -1,0 +1,72 @@
+{
+ "v": 1,
+ "cur": "сом",
+ "name": "One Detailing",
+ "classes": [
+  {
+   "key": "sedan",
+   "name": "Седан"
+  },
+  {
+   "key": "suv",
+   "name": "Кроссовер"
+  },
+  {
+   "key": "jeep",
+   "name": "Внедорожник"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Защитные плёнки",
+   "icon": "shield",
+   "items": [
+    {
+     "name": "Оклейка авто",
+     "from": 3000,
+     "zones": []
+    }
+   ]
+  },
+  {
+   "name": "Полировка и керамика",
+   "icon": "sparkle",
+   "items": [
+    {
+     "name": "Полировка в 3 этапа",
+     "from": 1500,
+     "zones": [
+      "body"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Тонировка",
+   "icon": "window",
+   "items": [
+    {
+     "name": "Тонировка любой сложности",
+     "from": 0,
+     "zones": [
+      "glass_all"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Салон и химчистка",
+   "icon": "seat",
+   "items": [
+    {
+     "name": "Химчистка",
+     "from": 1500,
+     "zones": [
+      "interior"
+     ]
+    }
+   ]
+  }
+ ],
+ "photos": []
+}
