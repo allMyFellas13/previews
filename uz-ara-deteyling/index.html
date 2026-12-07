@@ -404,7 +404,11 @@ footer{border-top:1px solid var(--line)}
  #calcItems:not(:has(>.grp:nth-child(5)))>.grp{flex-basis:calc(50% - 6px)}
 }
 </style>
-</head>
+<style>
+.logo.lg{display:block;width:180px;aspect-ratio:2511/260;font-size:0;color:transparent;background:var(--chrome);-webkit-mask:url(ara-logo.png) center/contain no-repeat;mask:url(ara-logo.png) center/contain no-repeat}
+.htx h1 span.lgh{-webkit-background-clip:border-box!important;background-clip:border-box!important;display:block;width:100%;min-width:0;aspect-ratio:2511/260;margin-top:14px;font-size:0;-webkit-mask:url(ara-logo.png) center/contain no-repeat;mask:url(ara-logo.png) center/contain no-repeat}
+@media(min-width:1000px){.logo.lg{width:220px}.htx h1 span.lgh{width:min(100%,520px)}}
+</style></head>
 <body>
 <div class="first">
 <picture class="hbg2">
@@ -416,13 +420,13 @@ footer{border-top:1px solid var(--line)}
 <div class="demo">Демо-концепт, не официальный сайт Ara Detailing. Удалим по первому запросу.</div>
 <div class="wrap">
 <header>
-  <div class="logo">Ara Detailing</div>
+  <div class="logo lg" role="img" aria-label="ARA Detailing">ARA Detailing</div>
   <nav class="hnav"><a href="#calc">Цены</a><a href="#galSec">Работы</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
   <div class="hcon"><a class="hphone" href="tel:+"></a><a class="ib" href="https://t.me/ara_detailing" target="_blank" rel="noopener" aria-label="Telegram"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6.5 2.5L12 20z"/><path d="M9.5 13.5L21 4"/></svg></a></div>
 </header>
 <div class="hero2">
   <div class="htx">
-    <h1><span class="k">Детейлинг-центр</span><br><span>ARA Detailing</span></h1>
+    <h1><span class="k">Детейлинг-центр</span><br><span class="lgh" role="img" aria-label="ARA Detailing"></span></h1>
     <p class="hsv">Плёнка <i>•</i> Полировка <i>•</i> Тонировка</p>
   </div>
   <div class="hact">
