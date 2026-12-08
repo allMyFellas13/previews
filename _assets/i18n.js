@@ -129,13 +129,14 @@ new MutationObserver(function(ms){if(busy||lang==='ru')return;busy=true;ms.forEa
 var st=document.createElement('style');st.textContent='.lsw{display:inline-flex;flex:none;border:1px solid var(--line,rgba(255,255,255,.18));border-radius:999px;padding:2px;gap:2px;margin-right:6px;align-self:center}@media(max-width:420px){.lsw button{padding:6px 7px!important;min-width:28px!important}.lsw{margin-right:2px!important}}.lsw button{font:600 12px/1 Manrope,system-ui,sans-serif;letter-spacing:.04em;color:var(--mu,#9aa0a8);background:none;border:0;border-radius:999px;padding:7px 9px;cursor:pointer;min-width:34px}.lsw button[aria-pressed="true"]{background:var(--tx,#eef1f4);color:#0b0c0e}.lsw button:focus-visible{outline:2px solid var(--ac,#ccc);outline-offset:1px}';
 document.head.appendChild(st);
 var box=document.createElement('div');box.className='lsw';box.setAttribute('role','group');box.setAttribute('aria-label','Язык / Til');
-[['ru','RU'],[L2,L2==='ky'?'KG':'UZ']].forEach(function(x){var b=document.createElement('button');b.type='button';b.dataset.l=x[0];b.textContent=x[1];b.onclick=function(){lang=x[0];try{localStorage.setItem('lang',lang)}catch(e){}apply()};box.appendChild(b)});
+[['ru','RU'],[L2,L2==='ky'?'KG':'UZ']].forEach(function(x){var b=document.createElement('button');b.type='button';b.dataset.l=x[0];b.textContent=x[1];b.onclick=function(){lang=x[0];try{localStorage.setItem('lang',lang)}catch(e){}apply();fit();unsl();setTimeout(unsl,300)};box.appendChild(b)});
 var hc=document.querySelector('header .hcon')||document.querySelector('header');hc.insertBefore(box,hc.firstChild);
 function fit(){var h=box.closest('header');if(!h)return;var lg=h.querySelector('.logo');if(!lg)return;lg.style.fontSize='';var fs=parseFloat(getComputedStyle(lg).fontSize),i=0;
  while(h.scrollWidth>h.clientWidth+1&&fs>10&&i<20){fs-=1;lg.style.fontSize=fs+'px';i++}
  var r=[].reduce.call(h.querySelectorAll('*'),function(m,e){return Math.max(m,e.getBoundingClientRect().right)},0);i=0;
  while(r>document.documentElement.clientWidth+1&&fs>10&&i<20){fs-=1;lg.style.fontSize=fs+'px';r=[].reduce.call(h.querySelectorAll('*'),function(m,e){return Math.max(m,e.getBoundingClientRect().right)},0);i++}}
+function unsl(){for(var e=box.parentElement;e&&e!==document.body;e=e.parentElement)if(e.scrollLeft)e.scrollLeft=0}
 fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
 try{var s=localStorage.getItem('lang');if(s===L2)lang=L2}catch(e){}
-apply();
+apply();fit();unsl();setTimeout(unsl,300);
 })();
