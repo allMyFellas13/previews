@@ -606,5 +606,16 @@ function watch(){[].forEach.call(document.querySelectorAll('h2,.htx h1,.gt'),fun
 new MutationObserver(watch).observe(document.getElementById('calcItems'),{childList:true})})();
 </script>
 <script src="../_assets/i18n.js" data-l2="uz"></script>
+<script>/* учёт нажатий: шлём отметку на наш сервер (не мешает работе кнопок) */
+(function(){var E='https://sitepanel.sitepanel-kz.workers.dev/hit',S='uz-auto-zero',SRC='';
+try{var q=new URLSearchParams(location.search),u=q.get('utm_source'),r=document.referrer?new URL(document.referrer).hostname:'';
+if(u)sessionStorage.setItem('src',u);else if(r&&r!==location.hostname&&!sessionStorage.getItem('src'))sessionStorage.setItem('src',r);SRC=sessionStorage.getItem('src')||''}catch(e){}
+function hit(k){try{var sel=[].slice.call(document.querySelectorAll('.opt input:checked')),v=document.querySelector('input[name=veh]:checked'),vb=document.getElementById('vehBox'),m=document.getElementById('model');
+var auto=[v&&vb&&!vb.hidden?v.dataset.label:'',m?m.value.trim():''].filter(Boolean).join(', ');
+var d={s:S,k:k,it:sel.map(function(b){return b.dataset.name}),sum:sel.reduce(function(a,b){return a+ +b.dataset.from},0),auto:auto,cur:'сум',l:document.documentElement.lang,r:SRC,h:location.hostname};
+if(navigator.sendBeacon)navigator.sendBeacon(E,JSON.stringify(d));else fetch(E,{method:'POST',body:JSON.stringify(d),keepalive:true,mode:'no-cors'})}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',k='';
+if(a.id==='tgGo')k='go';else if(a.classList.contains('send'))k='calc';else if(a.id==='barSend')k=a.dataset.to?'bar':'';else if(h.indexOf('tel:')===0)k='call';else if(h.indexOf('t.me/')>-1)k='tg';
+if(k)hit(k)},true)})();</script>
 </body>
 </html>
